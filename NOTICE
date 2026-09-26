@@ -1,0 +1,43 @@
+achilles
+========
+
+achilles is a filesystem benchmark derived from iozone 3.397, which it
+reimplements in Go. The measurement methodology, test definitions, command
+line and classic report layout come from iozone; the implementation is new.
+
+The following copyright notice is from iozone 3.397 and is reproduced here
+as its license requires.
+
+--------------------------------------------------------------------------
+
+  Original Author:
+       William Norcott (wnorcott@us.oracle.com)
+       4 Dunlap Drive
+       Nashua, NH 03060
+
+  Enhancements: Don Capps (capps@iozone.org)
+                7417 Crenshaw
+                Plano, TX 75025
+
+  Copyright 1991, 1992, 1994, 1998, 1999, 2002   William D. Norcott
+
+  License to freely use and distribute this software is hereby granted
+  by the author, subject to the condition that this copyright notice
+  remains intact.  The author retains the exclusive right to publish
+  derivative works based on this work, including, but not limited to,
+  revised versions of this work
+
+  Other contributors:
+
+  Don Capps       (Network Appliance)   capps@iozone.org
+
+--------------------------------------------------------------------------
+
+Note on redistribution
+----------------------
+
+That license grants free use and distribution but reserves the right to
+publish derivative works to the original author. achilles is a derivative
+work. Using it, and distributing it inside your own organisation, is
+covered; publishing it (a public repository, a package, a product) very
+likely needs permission from the iozone authors first. Ask at iozone.org.

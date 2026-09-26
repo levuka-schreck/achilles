@@ -1,0 +1,127 @@
+	Achilles: Performance Test of File I/O
+	        Version 1.0.0 (derived from iozone 3.397)
+		Build: linux-amd64, go1.24.7
+
+	Run began: Sat Sep 26 13:53:53 2026
+
+	Auto Mode
+	Using minimum file size of 64 kilobytes.
+	Using maximum file size of 8192 kilobytes.
+	Using Maximum Record Size 1024 kB
+	Excel chart generation enabled
+	Command line used: achilles -a -n 64k -g 8m -q 1m -i 0 -i 1 -i 2 --out /tmp/demo/demo --csv /tmp/demo/demo.csv --xlsx /tmp/demo/demo.xlsx
+	Output is in kBytes/sec
+	Timer: Go monotonic clock, resolution 33 ns, 37 ns per read (intervals are not adjusted)
+	File stride size set to 17 * record size.
+	Data pattern: random, incompressible, every 4 KiB block uniquely stamped
+	Target: achilles.tmp (ext4 on vda virtio-blk, mq-deadline)
+
+                                                                    random    random      bkwd    record    stride                                        
+              kB  reclen     write   rewrite      read    reread      read     write      read   rewrite      read    fwrite  frewrite     fread   freread
+              64       4    517050   2620266   3583426   6293637   3937734   2373359                                                                      
+              64       8   1248171   4498805   8686210  10392984   9225890   4280077                                                                      
+              64      16   2262763   7116646  11655436  16439763  15447743   2083062                                                                      
+              64      32   2827729   8286935  14869888  19335347  17181208   9279396                                                                      
+              64      64   2822118   9555091  22543148  26218762  21643557   7950310                                                                      
+             128       4   1999031   3775588   6311325   6568818   6255497   3482140                                                                      
+             128       8   2348968   4723595   9254573  10836437  10822693   5674513                                                                      
+             128      16   1256281   2734400  11841983  16513998  17073496   7437536                                                                      
+             128      32    338255   6462035  13900955  18851251  18564176   4569470                                                                      
+             128      64   3593688  12067502  17515051  24385597  23205221  11381824                                                                      
+             128     128   5363278  11666059  27729636  29465930  27251437  13322231                                                                      
+             256       4   1803578   3308006   6447875   6641587   6260240   2885514                                                                      
+             256       8   1705870   3560995   9429444  10913586  11367673   5694963                                                                      
+             256      16   3125724   6689137  12236508  12891529  18139304   8083614                                                                      
+             256      32   3801095  10123779  13707431  19200480  19832661  10384131                                                                      
+             256      64   3614593   8471211  16416570  24765405  24434475  12199189                                                                      
+             256     128   5075337  10989954  20045415  29100829  28479252  12807043                                                                      
+             256     256   5005279   8430759  16293279  32000000  30025803  11051154                                                                      
+             512       4   1844619   3353111   5822681   6638057   6027784   3371859                                                                      
+             512       8   2236061   4372443   9062588  11086330  11524782   5449649                                                                      
+             512      16   3060901   4007733  11423471  17142665  18636479   7150638                                                                      
+             512      32   1110320   7833297  13350368  19056126  19949347   7986398                                                                      
+             512      64   4413184   8672674  15321084  24410011  25245303   9655458                                                                      
+             512     128   4512722  10444929  16939619  28760813  28493516   8278092                                                                      
+             512     256   5086985   9198871  10905218  31343740  30795140  11954237                                                                      
+             512     512   3973951   6097125  20127368  24124770  32211387  12831115                                                                      
+            1024       4   1426022   3263807   5199553   6526283   6754305   3454173                                                                      
+            1024       8   2534791   4861097   8693658  10147656  11411123   6051472                                                                      
+            1024      16   3347641   4767913  10557898  16896853  18774866   7524321                                                                      
+            1024      32   3639931   8302052  11873014  10389294  14748242  10111483                                                                      
+            1024      64   4721352   5953349  12929456  19092010  25293943  11111955                                                                      
+            1024     128   5995245   9138043  12204569  27992673  28869467  12029792                                                                      
+            1024     256   6529113  10525125  18936311  13165338  30765532  11093176                                                                      
+            1024     512   5127075  10593176  19696095  32702072  32099307  11163318                                                                      
+            1024    1024   6517519  10667444  10851020  24333444  23152753  12595171                                                                      
+            2048       4   1533086   2803873   5056440   5174722   5077325   3524368                                                                      
+            2048       8   1846670   4218418   7950896   7176773   8058613   5433412                                                                      
+            2048      16   3480856   6177717   9205321   8332926  15912481   7725182                                                                      
+            2048      32   1582307   7768345   9807301  10377659  13404106   7782219                                                                      
+            2048      64   1561060   7669751  12572670  15953386  21141518   8254769                                                                      
+            2048     128   6399700  11948867  10561382  19599961  23987725  10996150                                                                      
+            2048     256   5359180  13778997  18143964  11513962  21407814   9828622                                                                      
+            2048     512   6231515  12000750  18780031  18779859  21392161  11715912                                                                      
+            2048    1024   5791789   9851600   9970837  12189242  12034175  10309953                                                                      
+            4096       4   1532425   2852655   4382703   4408491   5408053   3418055                                                                      
+            4096       8   2239617   4842494   6998646   5803672   6860098   5040374                                                                      
+            4096      16   2470280   5303940   8361640   7896147   9791570   6774682                                                                      
+            4096      32   2132624   6108044   7500251   8307355  10351197   7857264                                                                      
+            4096      64   1692420   8509365  10788088   9843953  10861321  11194713                                                                      
+            4096     128   5359551  12534541  17510259  11913037  19231040  11634248                                                                      
+            4096     256   6390035   9897975  17527343  17803432  21092418  11780270                                                                      
+            4096     512   7303252  14129399  18156913  19573548  19222195   9703769                                                                      
+            4096    1024   5363622   9802701  13064223  15845751  15608090  10446367                                                                      
+            8192       4   1671226   2662782   4066370   3873916   4616496   3452630                                                                      
+            8192       8    908539   4220150   6628759   6092373   7660599   5005303                                                                      
+            8192      16   3444319   5024157   6528124   7004247  12631838   7663580                                                                      
+            8192      32   3867206   5637687   7132806   6560879  11936627   9370328                                                                      
+            8192      64   2434400   9672981  13952688  13271167  16248842  11314432                                                                      
+            8192     128   3025001  10466107  15055640  14294613  17675285  13254398                                                                      
+            8192     256   6331882  11416848  12080315  12881374  14851395  13831039                                                                      
+            8192     512   5295732  10790504  13118849  13096157  20029046  13559007                                                                      
+            8192    1024   5819831   9018838  11575035  13715372  18626944  10633064                                                                      
+
+achilles test complete.
+
+Findings:
+  [warning] Everything fit in the page cache.
+      The largest working set was 8 MiB and 7.07 GiB of memory was
+      available, so reads came from RAM and writes were absorbed by the page
+      cache. These numbers describe memory bandwidth and kernel overhead,
+      not vda. To measure the device, add -I (O_DIRECT), or extend the sweep
+      to at least 15.7 GiB (2x RAM) with -g.
+  [notice] Write timing excludes the flush.
+      Without -e (or -o), a write test ends when data reaches the page
+      cache; the fsync that follows is untimed. That matches iozone's
+      default, and is why write throughput can exceed the device's speed.
+  [notice] 173 of 372 measurements ran for less than 100µs.
+      At that length a single interrupt or page fault moves the result by
+      tens of percent. They are drawn hatched in the report; read them as
+      order-of-magnitude, or add --runs 3 to see their spread.
+  [info] The virtual disk reports itself as rotational.
+      virtio-blk cannot tell the guest what backs it, so the kernel sees
+      rotational=1 and applies spinning-disk heuristics. Keep that in mind
+      when interpreting random I/O.
+  [info] Write at 8M files saturates at 256K records.
+      Peak 6.04 GiB/s at 256K records; 4K records reach 26% of that. Below
+      the knee, per-call overhead dominates, so small-record workloads on
+      this system are syscall-bound.
+  [info] Read at 8M files saturates at 64K records.
+      Peak 14.4 GiB/s at 128K records; 4K records reach 27% of that. Below
+      the knee, per-call overhead dominates, so small-record workloads on
+      this system are syscall-bound.
+  [info] Random read at 8M files saturates at 512K records.
+      Peak 19.1 GiB/s at 512K records; 4K records reach 23% of that. Below
+      the knee, per-call overhead dominates, so small-record workloads on
+      this system are syscall-bound.
+  [info] Random write at 8M files saturates at 128K records.
+      Peak 13.2 GiB/s at 256K records; 4K records reach 25% of that. Below
+      the knee, per-call overhead dominates, so small-record workloads on
+      this system are syscall-bound.
+  [info] Rewrite is 2.6x faster than the initial write at 8M.
+      The difference is block allocation and metadata work: about 62% of
+      initial-write time goes to it. Workloads that append new files pay
+      this cost; in-place updates do not.
+
+Elapsed 1s.
+Wrote /tmp/demo/demo.json, /tmp/demo/demo.html, /tmp/demo/demo.csv, /tmp/demo/demo.xlsx

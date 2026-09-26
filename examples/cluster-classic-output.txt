@@ -1,0 +1,1948 @@
+cluster: warning: agents are told to connect to "127.0.0.1", which is this machine's loopback name; remote nodes will not reach it. Pass --cluster-host with a name or address they can resolve.
+cluster: 4 workers on 3 node(s), listening on 127.0.0.1:20000
+cluster: launched agent on node1 (2 worker(s))
+cluster: launched agent on node2 (1 worker(s))
+cluster: launched agent on node3 (1 worker(s))
+cluster: joined node1 (vm, linux-amd64, achilles 1.0.0): 2 worker(s), rtt 42us, clock +3us
+cluster: joined node2 (vm, linux-amd64, achilles 1.0.0): 1 worker(s), rtt 59us, clock -15us
+cluster: joined node3 (vm, linux-amd64, achilles 1.0.0): 1 worker(s), rtt 59us, clock -1us
+cluster: all 3 node(s) ready
+	Achilles: Performance Test of File I/O
+	        Version 1.0.0 (derived from iozone 3.397)
+		Build: linux-amd64, go1.24.7
+
+	Run began: Sat Sep 26 14:28:02 2026
+
+	Include fsync in write timing
+	Command line used: achilles -+m /tmp/clus/hosts --launcher /tmp/clus/fakersh --cluster-host 127.0.0.1 -l 2 -u 4 -s 1m -s 4m -s 16m -r 32k -r 128k -r 512k -i 0 -i 1 -i 2 -e --out /tmp/clus/cluster-demo
+	Output is in kBytes/sec
+	Timer: Go monotonic clock, resolution 32 ns, 48 ns per read (intervals are not adjusted)
+	File stride size set to 17 * record size.
+	Data pattern: random, incompressible, every 4 KiB block uniquely stamped
+	Target: achilles.tmp (ext4 on vda virtio-blk, mq-deadline)
+	Cluster: 4 workers on 3 node(s)
+	  node1          2 worker(s), linux-amd64, 2 CPU, 7.84 GiB RAM, ext4 on vda virtio-blk, rtt 42us, clock +3us
+	                   /tmp/clus/n1 on vm
+	  node2          1 worker(s), linux-amd64, 2 CPU, 7.84 GiB RAM, ext4 on vda virtio-blk, rtt 59us, clock -15us
+	                   /tmp/clus/n2 on vm
+	  node3          1 worker(s), linux-amd64, 2 CPU, 7.84 GiB RAM, ext4 on vda virtio-blk, rtt 59us, clock -1us
+	                   /tmp/clus/n3 on vm
+	Min threads = 2
+	Max threads = 4
+	Throughput test with 2 threads
+	Sweeping 1M,4M,16M file size(s) x 32K,128K,512K record size(s) x 3 thread count(s) = 27 points
+
+	[1M file, 32K records, 2 thread(s)]
+	Children see throughput for  2 initial writers 	=    374312.51 kB/sec
+	Parent sees throughput for  2 initial writers 	=    230218.00 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=    374312.51 kB/sec
+	Avg throughput per thread 			=    187156.26 kB/sec
+	Min xfer 					=         0.00 kB
+	Latency per op: p50 8.3us  p99 28.8us  p99.9 28.8us  max 28.8us
+	Warning: stonewall: 1 of 2 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[1M file, 32K records, 2 thread(s)]
+	Children see throughput for  2 rewriters 	=   4875514.57 kB/sec
+	Parent sees throughput for  2 rewriters 	=    524369.43 kB/sec
+	Min throughput per thread 			=    445145.78 kB/sec 
+	Max throughput per thread 			=   4430368.79 kB/sec
+	Avg throughput per thread 			=   2437757.29 kB/sec
+	Min xfer 					=       768.00 kB
+	Latency per op: p50 5.5us  p99 15.3us  p99.9 15.3us  max 15.3us
+
+	[1M file, 32K records, 2 thread(s)]
+	Children see throughput for  2 readers 	=   6918171.01 kB/sec
+	Parent sees throughput for  2 readers 	=    852313.40 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   6918171.01 kB/sec
+	Avg throughput per thread 			=   3459085.50 kB/sec
+	Min xfer 					=         0.00 kB
+	Latency per op: p50 3.7us  p99 29.1us  p99.9 29.1us  max 29.1us
+	Warning: stonewall: 1 of 2 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[1M file, 32K records, 2 thread(s)]
+	Children see throughput for  2 re-readers 	=   8746978.28 kB/sec
+	Parent sees throughput for  2 re-readers 	=    898363.03 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   8746978.28 kB/sec
+	Avg throughput per thread 			=   4373489.14 kB/sec
+	Min xfer 					=         0.00 kB
+	Latency per op: p50 3.5us  p99 6.5us  p99.9 6.5us  max 6.5us
+	Warning: stonewall: 1 of 2 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[1M file, 32K records, 2 thread(s)]
+	Children see throughput for  2 random readers 	=   9174722.92 kB/sec
+	Parent sees throughput for  2 random readers 	=    351935.87 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   9174722.92 kB/sec
+	Avg throughput per thread 			=   4587361.46 kB/sec
+	Min xfer 					=         0.00 kB
+	Latency per op: p50 3.4us  p99 6.1us  p99.9 6.1us  max 6.1us
+	Warning: stonewall: 1 of 2 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[1M file, 32K records, 2 thread(s)]
+	Children see throughput for  2 random writers 	=    378172.92 kB/sec
+	Parent sees throughput for  2 random writers 	=    252042.74 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=    378172.92 kB/sec
+	Avg throughput per thread 			=    189086.46 kB/sec
+	Min xfer 					=         0.00 kB
+	Latency per op: p50 5.7us  p99 14.3us  p99.9 14.3us  max 14.3us
+	Warning: stonewall: 1 of 2 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[1M file, 128K records, 2 thread(s)]
+	Children see throughput for  2 initial writers 	=    428969.52 kB/sec
+	Parent sees throughput for  2 initial writers 	=    267325.44 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=    428969.52 kB/sec
+	Avg throughput per thread 			=    214484.76 kB/sec
+	Min xfer 					=         0.00 kB
+	Latency per op: p50 30.1us  p99 52.3us  p99.9 52.3us  max 52.3us
+	Warning: stonewall: 1 of 2 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[1M file, 128K records, 2 thread(s)]
+	Children see throughput for  2 rewriters 	=    953031.21 kB/sec
+	Parent sees throughput for  2 rewriters 	=    585394.41 kB/sec
+	Min throughput per thread 			=    436626.53 kB/sec 
+	Max throughput per thread 			=    516404.67 kB/sec
+	Avg throughput per thread 			=    476515.60 kB/sec
+	Min xfer 					=       896.00 kB
+	Latency per op: p50 17.3us  p99 23.4us  p99.9 23.4us  max 23.4us
+
+	[1M file, 128K records, 2 thread(s)]
+	Children see throughput for  2 readers 	=  18931794.47 kB/sec
+	Parent sees throughput for  2 readers 	=   1364044.22 kB/sec
+	Min throughput per thread 			=   8094898.23 kB/sec 
+	Max throughput per thread 			=  10836896.25 kB/sec
+	Avg throughput per thread 			=   9465897.24 kB/sec
+	Min xfer 					=       896.00 kB
+	Latency per op: p50 10.7us  p99 34.9us  p99.9 34.9us  max 34.9us
+
+	[1M file, 128K records, 2 thread(s)]
+	Children see throughput for  2 re-readers 	=  13052340.37 kB/sec
+	Parent sees throughput for  2 re-readers 	=   1218789.09 kB/sec
+	Min throughput per thread 			=   3276310.74 kB/sec 
+	Max throughput per thread 			=   9776029.63 kB/sec
+	Avg throughput per thread 			=   6526170.19 kB/sec
+	Min xfer 					=       384.00 kB
+	Latency per op: p50 10.0us  p99 28.4us  p99.9 28.4us  max 28.4us
+	Warning: stonewall: 1 of 2 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[1M file, 128K records, 2 thread(s)]
+	Children see throughput for  2 random readers 	=  15411602.45 kB/sec
+	Parent sees throughput for  2 random readers 	=   1380536.17 kB/sec
+	Min throughput per thread 			=   6039119.47 kB/sec 
+	Max throughput per thread 			=   9372482.98 kB/sec
+	Avg throughput per thread 			=   7705801.23 kB/sec
+	Min xfer 					=       896.00 kB
+	Latency per op: p50 9.0us  p99 53.5us  p99.9 53.5us  max 53.5us
+
+	[1M file, 128K records, 2 thread(s)]
+	Children see throughput for  2 random writers 	=   6409910.14 kB/sec
+	Parent sees throughput for  2 random writers 	=    621164.52 kB/sec
+	Min throughput per thread 			=    553841.33 kB/sec 
+	Max throughput per thread 			=   5856068.81 kB/sec
+	Avg throughput per thread 			=   3204955.07 kB/sec
+	Min xfer 					=       768.00 kB
+	Latency per op: p50 13.1us  p99 37.1us  p99.9 37.1us  max 37.3us
+
+	[1M file, 512K records, 2 thread(s)]
+	Children see throughput for  2 initial writers 	=    716515.51 kB/sec
+	Parent sees throughput for  2 initial writers 	=    449545.14 kB/sec
+	Min throughput per thread 			=    243390.31 kB/sec 
+	Max throughput per thread 			=    473125.20 kB/sec
+	Avg throughput per thread 			=    358257.75 kB/sec
+	Min xfer 					=       512.00 kB
+	Latency per op: p50 125.4us  p99 133.8us  p99.9 133.8us  max 133.8us
+
+	[1M file, 512K records, 2 thread(s)]
+	Children see throughput for  2 rewriters 	=    591080.68 kB/sec
+	Parent sees throughput for  2 rewriters 	=    328954.98 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=    591080.68 kB/sec
+	Avg throughput per thread 			=    295540.34 kB/sec
+	Min xfer 					=         0.00 kB
+	Latency per op: p50 54.0us  p99 92.4us  p99.9 92.4us  max 92.4us
+	Warning: stonewall: 1 of 2 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[1M file, 512K records, 2 thread(s)]
+	Children see throughput for  2 readers 	=  11513862.80 kB/sec
+	Parent sees throughput for  2 readers 	=   1095548.83 kB/sec
+	Min throughput per thread 			=   3746990.33 kB/sec 
+	Max throughput per thread 			=   7766872.47 kB/sec
+	Avg throughput per thread 			=   5756931.40 kB/sec
+	Min xfer 					=       512.00 kB
+	Latency per op: p50 85.5us  p99 93.4us  p99.9 93.4us  max 93.4us
+
+	[1M file, 512K records, 2 thread(s)]
+	Children see throughput for  2 re-readers 	=  10383394.68 kB/sec
+	Parent sees throughput for  2 re-readers 	=    832984.90 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=  10383394.68 kB/sec
+	Avg throughput per thread 			=   5191697.34 kB/sec
+	Min xfer 					=         0.00 kB
+	Latency per op: p50 37.6us  p99 49.2us  p99.9 49.2us  max 49.2us
+	Warning: stonewall: 1 of 2 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[1M file, 512K records, 2 thread(s)]
+	Children see throughput for  2 random readers 	=   5414752.03 kB/sec
+	Parent sees throughput for  2 random readers 	=    676828.35 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   5414752.03 kB/sec
+	Avg throughput per thread 			=   2707376.01 kB/sec
+	Min xfer 					=         0.00 kB
+	Latency per op: p50 80.5us  p99 92.7us  p99.9 92.7us  max 92.8us
+	Warning: stonewall: 1 of 2 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[1M file, 512K records, 2 thread(s)]
+	Children see throughput for  2 random writers 	=    486932.24 kB/sec
+	Parent sees throughput for  2 random writers 	=    329921.57 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=    486932.24 kB/sec
+	Avg throughput per thread 			=    243466.12 kB/sec
+	Min xfer 					=         0.00 kB
+	Latency per op: p50 50.4us  p99 56.6us  p99.9 56.6us  max 56.7us
+	Warning: stonewall: 1 of 2 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[4M file, 32K records, 2 thread(s)]
+	Children see throughput for  2 initial writers 	=   3535785.25 kB/sec
+	Parent sees throughput for  2 initial writers 	=    706887.39 kB/sec
+	Min throughput per thread 			=    442901.21 kB/sec 
+	Max throughput per thread 			=   3092884.04 kB/sec
+	Avg throughput per thread 			=   1767892.62 kB/sec
+	Min xfer 					=      3584.00 kB
+	Latency per op: p50 8.6us  p99 31.9us  p99.9 56.1us  max 56.1us
+
+	[4M file, 32K records, 2 thread(s)]
+	Children see throughput for  2 rewriters 	=   5062506.77 kB/sec
+	Parent sees throughput for  2 rewriters 	=    787320.28 kB/sec
+	Min throughput per thread 			=    559410.07 kB/sec 
+	Max throughput per thread 			=   4503096.70 kB/sec
+	Avg throughput per thread 			=   2531253.39 kB/sec
+	Min xfer 					=      2752.00 kB
+	Latency per op: p50 4.3us  p99 37.6us  p99.9 56.6us  max 56.7us
+
+	[4M file, 32K records, 2 thread(s)]
+	Children see throughput for  2 readers 	=  15926910.62 kB/sec
+	Parent sees throughput for  2 readers 	=   4023356.23 kB/sec
+	Min throughput per thread 			=   7769730.68 kB/sec 
+	Max throughput per thread 			=   8157179.95 kB/sec
+	Avg throughput per thread 			=   7963455.31 kB/sec
+	Min xfer 					=      3808.00 kB
+	Latency per op: p50 3.7us  p99 7.3us  p99.9 15.3us  max 15.3us
+
+	[4M file, 32K records, 2 thread(s)]
+	Children see throughput for  2 re-readers 	=  14362827.49 kB/sec
+	Parent sees throughput for  2 re-readers 	=   3851152.94 kB/sec
+	Min throughput per thread 			=   7154047.82 kB/sec 
+	Max throughput per thread 			=   7208779.67 kB/sec
+	Avg throughput per thread 			=   7181413.74 kB/sec
+	Min xfer 					=      4064.00 kB
+	Latency per op: p50 4.3us  p99 8.0us  p99.9 14.0us  max 14.1us
+
+	[4M file, 32K records, 2 thread(s)]
+	Children see throughput for  2 random readers 	=  13579465.88 kB/sec
+	Parent sees throughput for  2 random readers 	=   3816611.37 kB/sec
+	Min throughput per thread 			=   5785310.73 kB/sec 
+	Max throughput per thread 			=   7794155.14 kB/sec
+	Avg throughput per thread 			=   6789732.94 kB/sec
+	Min xfer 					=      2688.00 kB
+	Latency per op: p50 3.8us  p99 29.8us  p99.9 37.6us  max 37.7us
+
+	[4M file, 32K records, 2 thread(s)]
+	Children see throughput for  2 random writers 	=    566292.91 kB/sec
+	Parent sees throughput for  2 random writers 	=    468481.74 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=    566292.91 kB/sec
+	Avg throughput per thread 			=    283146.45 kB/sec
+	Min xfer 					=         0.00 kB
+	Latency per op: p50 3.9us  p99 14.3us  p99.9 26.9us  max 26.9us
+	Warning: stonewall: 1 of 2 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[4M file, 128K records, 2 thread(s)]
+	Children see throughput for  2 initial writers 	=   3881423.89 kB/sec
+	Parent sees throughput for  2 initial writers 	=    830888.77 kB/sec
+	Min throughput per thread 			=    591070.02 kB/sec 
+	Max throughput per thread 			=   3290353.86 kB/sec
+	Avg throughput per thread 			=   1940711.94 kB/sec
+	Min xfer 					=      2816.00 kB
+	Latency per op: p50 24.4us  p99 74.2us  p99.9 74.2us  max 74.6us
+
+	[4M file, 128K records, 2 thread(s)]
+	Children see throughput for  2 rewriters 	=    681155.41 kB/sec
+	Parent sees throughput for  2 rewriters 	=    561017.66 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=    681155.41 kB/sec
+	Avg throughput per thread 			=    340577.70 kB/sec
+	Min xfer 					=         0.00 kB
+	Latency per op: p50 12.4us  p99 74.0us  p99.9 74.0us  max 74.0us
+	Warning: stonewall: 1 of 2 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[4M file, 128K records, 2 thread(s)]
+	Children see throughput for  2 readers 	=   7820106.99 kB/sec
+	Parent sees throughput for  2 readers 	=   2393367.75 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   7820106.99 kB/sec
+	Avg throughput per thread 			=   3910053.50 kB/sec
+	Min xfer 					=         0.00 kB
+	Latency per op: p50 12.2us  p99 74.9us  p99.9 74.9us  max 74.9us
+	Warning: stonewall: 1 of 2 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[4M file, 128K records, 2 thread(s)]
+	Children see throughput for  2 re-readers 	=  19004989.00 kB/sec
+	Parent sees throughput for  2 re-readers 	=   4074441.20 kB/sec
+	Min throughput per thread 			=   8889135.81 kB/sec 
+	Max throughput per thread 			=  10115853.19 kB/sec
+	Avg throughput per thread 			=   9502494.50 kB/sec
+	Min xfer 					=      3200.00 kB
+	Latency per op: p50 12.7us  p99 22.4us  p99.9 22.4us  max 22.4us
+
+	[4M file, 128K records, 2 thread(s)]
+	Children see throughput for  2 random readers 	=  18674188.15 kB/sec
+	Parent sees throughput for  2 random readers 	=   3934521.51 kB/sec
+	Min throughput per thread 			=   7407202.40 kB/sec 
+	Max throughput per thread 			=  11266985.75 kB/sec
+	Avg throughput per thread 			=   9337094.07 kB/sec
+	Min xfer 					=      2944.00 kB
+	Latency per op: p50 11.7us  p99 18.0us  p99.9 18.0us  max 18.1us
+
+	[4M file, 128K records, 2 thread(s)]
+	Children see throughput for  2 random writers 	=  10103110.97 kB/sec
+	Parent sees throughput for  2 random writers 	=    922394.81 kB/sec
+	Min throughput per thread 			=    631311.77 kB/sec 
+	Max throughput per thread 			=   9471799.20 kB/sec
+	Avg throughput per thread 			=   5051555.48 kB/sec
+	Min xfer 					=      3200.00 kB
+	Latency per op: p50 11.2us  p99 22.8us  p99.9 22.8us  max 22.8us
+
+	[4M file, 512K records, 2 thread(s)]
+	Children see throughput for  2 initial writers 	=    942951.27 kB/sec
+	Parent sees throughput for  2 initial writers 	=    784415.54 kB/sec
+	Min throughput per thread 			=    444307.75 kB/sec 
+	Max throughput per thread 			=    498643.52 kB/sec
+	Avg throughput per thread 			=    471475.63 kB/sec
+	Min xfer 					=      3584.00 kB
+	Latency per op: p50 105.0us  p99 770.7us  p99.9 770.7us  max 770.7us
+
+	[4M file, 512K records, 2 thread(s)]
+	Children see throughput for  2 rewriters 	=    592886.98 kB/sec
+	Parent sees throughput for  2 rewriters 	=    486600.32 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=    592886.98 kB/sec
+	Avg throughput per thread 			=    296443.49 kB/sec
+	Min xfer 					=         0.00 kB
+	Latency per op: p50 56.6us  p99 65.6us  p99.9 65.6us  max 65.6us
+	Warning: stonewall: 1 of 2 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[4M file, 512K records, 2 thread(s)]
+	Children see throughput for  2 readers 	=   9333889.36 kB/sec
+	Parent sees throughput for  2 readers 	=   2012861.48 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   9333889.36 kB/sec
+	Avg throughput per thread 			=   4666944.68 kB/sec
+	Min xfer 					=         0.00 kB
+	Latency per op: p50 52.5us  p99 64.2us  p99.9 64.2us  max 64.2us
+	Warning: stonewall: 1 of 2 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[4M file, 512K records, 2 thread(s)]
+	Children see throughput for  2 re-readers 	=  15720977.78 kB/sec
+	Parent sees throughput for  2 re-readers 	=   4196340.50 kB/sec
+	Min throughput per thread 			=   6750639.46 kB/sec 
+	Max throughput per thread 			=   8970338.31 kB/sec
+	Avg throughput per thread 			=   7860488.89 kB/sec
+	Min xfer 					=      3072.00 kB
+	Latency per op: p50 56.1us  p99 83.5us  p99.9 83.5us  max 83.8us
+
+	[4M file, 512K records, 2 thread(s)]
+	Children see throughput for  2 random readers 	=   9614436.68 kB/sec
+	Parent sees throughput for  2 random readers 	=   2388130.71 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   9614436.68 kB/sec
+	Avg throughput per thread 			=   4807218.34 kB/sec
+	Min xfer 					=         0.00 kB
+	Latency per op: p50 54.0us  p99 59.6us  p99.9 59.6us  max 59.8us
+	Warning: stonewall: 1 of 2 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[4M file, 512K records, 2 thread(s)]
+	Children see throughput for  2 random writers 	=    549834.08 kB/sec
+	Parent sees throughput for  2 random writers 	=    443127.28 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=    549834.08 kB/sec
+	Avg throughput per thread 			=    274917.04 kB/sec
+	Min xfer 					=         0.00 kB
+	Latency per op: p50 41.7us  p99 81.4us  p99.9 81.4us  max 81.8us
+	Warning: stonewall: 1 of 2 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[16M file, 32K records, 2 thread(s)]
+	Children see throughput for  2 initial writers 	=   4083093.38 kB/sec
+	Parent sees throughput for  2 initial writers 	=    835548.01 kB/sec
+	Min throughput per thread 			=    446439.80 kB/sec 
+	Max throughput per thread 			=   3636653.58 kB/sec
+	Avg throughput per thread 			=   2041546.69 kB/sec
+	Min xfer 					=     15872.00 kB
+	Latency per op: p50 7.6us  p99 29.1us  p99.9 44.8us  max 55.7us
+
+	[16M file, 32K records, 2 thread(s)]
+	Children see throughput for  2 rewriters 	=   5253558.79 kB/sec
+	Parent sees throughput for  2 rewriters 	=    755875.09 kB/sec
+	Min throughput per thread 			=    503696.31 kB/sec 
+	Max throughput per thread 			=   4749862.47 kB/sec
+	Avg throughput per thread 			=   2626779.39 kB/sec
+	Min xfer 					=      9472.00 kB
+	Latency per op: p50 6.0us  p99 18.8us  p99.9 659.5us  max 662.3us
+
+	[16M file, 32K records, 2 thread(s)]
+	Children see throughput for  2 readers 	=  13329367.88 kB/sec
+	Parent sees throughput for  2 readers 	=   8350432.56 kB/sec
+	Min throughput per thread 			=   6616732.11 kB/sec 
+	Max throughput per thread 			=   6712635.77 kB/sec
+	Avg throughput per thread 			=   6664683.94 kB/sec
+	Min xfer 					=     16128.00 kB
+	Latency per op: p50 4.4us  p99 12.7us  p99.9 42.2us  max 49.1us
+
+	[16M file, 32K records, 2 thread(s)]
+	Children see throughput for  2 re-readers 	=  11764692.45 kB/sec
+	Parent sees throughput for  2 re-readers 	=   7619554.52 kB/sec
+	Min throughput per thread 			=   5882255.03 kB/sec 
+	Max throughput per thread 			=   5882437.42 kB/sec
+	Avg throughput per thread 			=   5882346.22 kB/sec
+	Min xfer 					=     16256.00 kB
+	Latency per op: p50 5.1us  p99 12.7us  p99.9 48.9us  max 71.0us
+
+	[16M file, 32K records, 2 thread(s)]
+	Children see throughput for  2 random readers 	=  13587136.50 kB/sec
+	Parent sees throughput for  2 random readers 	=   8611366.91 kB/sec
+	Min throughput per thread 			=   6728439.86 kB/sec 
+	Max throughput per thread 			=   6858696.64 kB/sec
+	Avg throughput per thread 			=   6793568.25 kB/sec
+	Min xfer 					=     16224.00 kB
+	Latency per op: p50 4.4us  p99 11.1us  p99.9 34.6us  max 37.6us
+
+	[16M file, 32K records, 2 thread(s)]
+	Children see throughput for  2 random writers 	=   5696330.08 kB/sec
+	Parent sees throughput for  2 random writers 	=    587636.17 kB/sec
+	Min throughput per thread 			=    491353.07 kB/sec 
+	Max throughput per thread 			=   5204977.01 kB/sec
+	Avg throughput per thread 			=   2848165.04 kB/sec
+	Min xfer 					=      4192.00 kB
+	Latency per op: p50 6.2us  p99 16.8us  p99.9 790.5us  max 791.9us
+	Warning: stonewall: 1 of 2 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[16M file, 128K records, 2 thread(s)]
+	Children see throughput for  2 initial writers 	=   1853305.14 kB/sec
+	Parent sees throughput for  2 initial writers 	=    793038.24 kB/sec
+	Min throughput per thread 			=    436010.07 kB/sec 
+	Max throughput per thread 			=   1417295.07 kB/sec
+	Avg throughput per thread 			=    926652.57 kB/sec
+	Min xfer 					=     14976.00 kB
+	Latency per op: p50 26.2us  p99 528.4us  p99.9 624.9us  max 624.9us
+
+	[16M file, 128K records, 2 thread(s)]
+	Children see throughput for  2 rewriters 	=   4427456.16 kB/sec
+	Parent sees throughput for  2 rewriters 	=    979653.69 kB/sec
+	Min throughput per thread 			=    564693.78 kB/sec 
+	Max throughput per thread 			=   3862762.38 kB/sec
+	Avg throughput per thread 			=   2213728.08 kB/sec
+	Min xfer 					=     15232.00 kB
+	Latency per op: p50 15.7us  p99 53.0us  p99.9 1.61ms  max 1.62ms
+
+	[16M file, 128K records, 2 thread(s)]
+	Children see throughput for  2 readers 	=  15188423.69 kB/sec
+	Parent sees throughput for  2 readers 	=   9055961.33 kB/sec
+	Min throughput per thread 			=   7465207.47 kB/sec 
+	Max throughput per thread 			=   7723216.22 kB/sec
+	Avg throughput per thread 			=   7594211.84 kB/sec
+	Min xfer 					=     16000.00 kB
+	Latency per op: p50 15.6us  p99 45.8us  p99.9 62.6us  max 62.6us
+
+	[16M file, 128K records, 2 thread(s)]
+	Children see throughput for  2 re-readers 	=  15025356.38 kB/sec
+	Parent sees throughput for  2 re-readers 	=   9174653.66 kB/sec
+	Min throughput per thread 			=   7511985.06 kB/sec 
+	Max throughput per thread 			=   7513371.31 kB/sec
+	Avg throughput per thread 			=   7512678.19 kB/sec
+	Min xfer 					=     16128.00 kB
+	Latency per op: p50 15.9us  p99 40.7us  p99.9 55.0us  max 55.2us
+
+	[16M file, 128K records, 2 thread(s)]
+	Children see throughput for  2 random readers 	=  10950363.79 kB/sec
+	Parent sees throughput for  2 random readers 	=   5718360.29 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=  10950363.79 kB/sec
+	Avg throughput per thread 			=   5475181.89 kB/sec
+	Min xfer 					=         0.00 kB
+	Latency per op: p50 10.8us  p99 18.3us  p99.9 36.1us  max 36.2us
+	Warning: stonewall: 1 of 2 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[16M file, 128K records, 2 thread(s)]
+	Children see throughput for  2 random writers 	=   6590335.88 kB/sec
+	Parent sees throughput for  2 random writers 	=    954249.32 kB/sec
+	Min throughput per thread 			=    547495.47 kB/sec 
+	Max throughput per thread 			=   6042840.41 kB/sec
+	Avg throughput per thread 			=   3295167.94 kB/sec
+	Min xfer 					=     13952.00 kB
+	Latency per op: p50 17.5us  p99 45.8us  p99.9 93.7us  max 93.9us
+
+	[16M file, 512K records, 2 thread(s)]
+	Children see throughput for  2 initial writers 	=   5330135.86 kB/sec
+	Parent sees throughput for  2 initial writers 	=   1060204.27 kB/sec
+	Min throughput per thread 			=    588121.80 kB/sec 
+	Max throughput per thread 			=   4742014.06 kB/sec
+	Avg throughput per thread 			=   2665067.93 kB/sec
+	Min xfer 					=     14848.00 kB
+	Latency per op: p50 89.6us  p99 172.1us  p99.9 172.1us  max 172.1us
+
+	[16M file, 512K records, 2 thread(s)]
+	Children see throughput for  2 rewriters 	=    541909.65 kB/sec
+	Parent sees throughput for  2 rewriters 	=    511701.74 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=    541909.65 kB/sec
+	Avg throughput per thread 			=    270954.83 kB/sec
+	Min xfer 					=         0.00 kB
+	Latency per op: p50 58.1us  p99 107.0us  p99.9 107.0us  max 107.0us
+	Warning: stonewall: 1 of 2 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[16M file, 512K records, 2 thread(s)]
+	Children see throughput for  2 readers 	=  15853395.71 kB/sec
+	Parent sees throughput for  2 readers 	=   9321724.33 kB/sec
+	Min throughput per thread 			=   7689076.83 kB/sec 
+	Max throughput per thread 			=   8164318.88 kB/sec
+	Avg throughput per thread 			=   7926697.85 kB/sec
+	Min xfer 					=     15872.00 kB
+	Latency per op: p50 59.1us  p99 105.6us  p99.9 105.6us  max 105.6us
+
+	[16M file, 512K records, 2 thread(s)]
+	Children see throughput for  2 re-readers 	=  15901413.19 kB/sec
+	Parent sees throughput for  2 re-readers 	=   7413152.97 kB/sec
+	Min throughput per thread 			=   7896116.71 kB/sec 
+	Max throughput per thread 			=   8005296.47 kB/sec
+	Avg throughput per thread 			=   7950706.59 kB/sec
+	Min xfer 					=     12288.00 kB
+	Latency per op: p50 59.6us  p99 97.4us  p99.9 97.4us  max 97.4us
+
+	[16M file, 512K records, 2 thread(s)]
+	Children see throughput for  2 random readers 	=   7078425.62 kB/sec
+	Parent sees throughput for  2 random readers 	=   4151522.46 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   7078425.62 kB/sec
+	Avg throughput per thread 			=   3539212.81 kB/sec
+	Min xfer 					=         0.00 kB
+	Latency per op: p50 62.2us  p99 97.5us  p99.9 97.5us  max 97.5us
+	Warning: stonewall: 1 of 2 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[16M file, 512K records, 2 thread(s)]
+	Children see throughput for  2 random writers 	=    536018.26 kB/sec
+	Parent sees throughput for  2 random writers 	=    498035.02 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=    536018.26 kB/sec
+	Avg throughput per thread 			=    268009.13 kB/sec
+	Min xfer 					=         0.00 kB
+	Latency per op: p50 54.0us  p99 84.5us  p99.9 84.5us  max 84.9us
+	Warning: stonewall: 1 of 2 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[1M file, 32K records, 3 thread(s)]
+	Children see throughput for  3 initial writers 	=    564920.52 kB/sec
+	Parent sees throughput for  3 initial writers 	=    343023.18 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=    286604.97 kB/sec
+	Avg throughput per thread 			=    188306.84 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=    286604.97 kB/sec
+	  node2                 1 worker(s) 		=    278315.55 kB/sec
+	Latency per op: p50 8.6us  p99 88.6us  p99.9 88.6us  max 88.6us
+	Warning: stonewall: 1 of 3 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[1M file, 32K records, 3 thread(s)]
+	Children see throughput for  3 rewriters 	=   1920247.76 kB/sec
+	Parent sees throughput for  3 rewriters 	=    477133.48 kB/sec
+	Min throughput per thread 			=    356539.13 kB/sec 
+	Max throughput per thread 			=   1189028.51 kB/sec
+	Avg throughput per thread 			=    640082.59 kB/sec
+	Min xfer 					=       352.00 kB
+	  node1                 2 worker(s) 		=   1545567.64 kB/sec
+	  node2                 1 worker(s) 		=    374680.11 kB/sec
+	Latency per op: p50 4.6us  p99 20.2us  p99.9 20.2us  max 20.2us
+	Warning: stonewall: 1 of 3 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+	Warning: node spread 4.1x (node1 1.47 GiB/s vs node2 366 MiB/s): the aggregate hides a slow node
+
+	[1M file, 32K records, 3 thread(s)]
+	Children see throughput for  3 readers 	=  15729936.76 kB/sec
+	Parent sees throughput for  3 readers 	=   1784680.23 kB/sec
+	Min throughput per thread 			=   1849964.06 kB/sec 
+	Max throughput per thread 			=   7094606.30 kB/sec
+	Avg throughput per thread 			=   5243312.25 kB/sec
+	Min xfer 					=       960.00 kB
+	  node1                 2 worker(s) 		=   8944570.36 kB/sec
+	  node2                 1 worker(s) 		=   6785366.40 kB/sec
+	Latency per op: p50 3.5us  p99 29.2us  p99.9 29.2us  max 29.2us
+
+	[1M file, 32K records, 3 thread(s)]
+	Children see throughput for  3 re-readers 	=  11669332.39 kB/sec
+	Parent sees throughput for  3 re-readers 	=    820893.01 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   6352199.70 kB/sec
+	Avg throughput per thread 			=   3889777.46 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=   6352199.70 kB/sec
+	  node2                 1 worker(s) 		=   5317132.69 kB/sec
+	Latency per op: p50 4.0us  p99 34.4us  p99.9 34.4us  max 34.4us
+	Warning: stonewall: 1 of 3 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[1M file, 32K records, 3 thread(s)]
+	Children see throughput for  3 random readers 	=  16137313.56 kB/sec
+	Parent sees throughput for  3 random readers 	=    876756.62 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   8646676.86 kB/sec
+	Avg throughput per thread 			=   5379104.52 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=   7490636.70 kB/sec
+	  node2                 1 worker(s) 		=   8646676.86 kB/sec
+	Latency per op: p50 3.7us  p99 7.2us  p99.9 7.2us  max 7.2us
+	Warning: stonewall: 1 of 3 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[1M file, 32K records, 3 thread(s)]
+	Children see throughput for  3 random writers 	=    864738.42 kB/sec
+	Parent sees throughput for  3 random writers 	=    403924.38 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=    526470.03 kB/sec
+	Avg throughput per thread 			=    288246.14 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=    526470.03 kB/sec
+	  node2                 1 worker(s) 		=    338268.40 kB/sec
+	Latency per op: p50 5.3us  p99 160.8us  p99.9 160.8us  max 161.2us
+	Warning: stonewall: 1 of 3 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[1M file, 128K records, 3 thread(s)]
+	Children see throughput for  3 initial writers 	=   1842579.19 kB/sec
+	Parent sees throughput for  3 initial writers 	=    430272.94 kB/sec
+	Min throughput per thread 			=    323563.59 kB/sec 
+	Max throughput per thread 			=   1040591.19 kB/sec
+	Avg throughput per thread 			=    614193.06 kB/sec
+	Min xfer 					=       256.00 kB
+	  node1                 2 worker(s) 		=    801988.00 kB/sec
+	  node2                 1 worker(s) 		=   1040591.19 kB/sec
+	Latency per op: p50 27.5us  p99 61.2us  p99.9 61.2us  max 61.2us
+	Warning: stonewall: 1 of 3 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[1M file, 128K records, 3 thread(s)]
+	Children see throughput for  3 rewriters 	=   2388691.91 kB/sec
+	Parent sees throughput for  3 rewriters 	=    398014.11 kB/sec
+	Min throughput per thread 			=    679607.53 kB/sec 
+	Max throughput per thread 			=    871621.90 kB/sec
+	Avg throughput per thread 			=    796230.64 kB/sec
+	Min xfer 					=       384.00 kB
+	  node1                 2 worker(s) 		=   1709084.39 kB/sec
+	  node2                 1 worker(s) 		=    679607.53 kB/sec
+	Latency per op: p50 19.3us  p99 154.6us  p99.9 154.6us  max 155.6us
+	Warning: stonewall: 2 of 3 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+	Warning: node spread 2.5x (node1 1.63 GiB/s vs node2 664 MiB/s): the aggregate hides a slow node
+
+	[1M file, 128K records, 3 thread(s)]
+	Children see throughput for  3 readers 	=  14042315.42 kB/sec
+	Parent sees throughput for  3 readers 	=    774354.94 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   8051453.82 kB/sec
+	Avg throughput per thread 			=   4680771.81 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=   8051453.82 kB/sec
+	  node2                 1 worker(s) 		=   5990861.60 kB/sec
+	Latency per op: p50 14.8us  p99 50.4us  p99.9 50.4us  max 50.7us
+	Warning: stonewall: 1 of 3 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[1M file, 128K records, 3 thread(s)]
+	Children see throughput for  3 re-readers 	=  13696053.30 kB/sec
+	Parent sees throughput for  3 re-readers 	=    919552.20 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   7814646.36 kB/sec
+	Avg throughput per thread 			=   4565351.10 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=   7814646.36 kB/sec
+	  node2                 1 worker(s) 		=   5881406.94 kB/sec
+	Latency per op: p50 13.8us  p99 41.7us  p99.9 41.7us  max 42.0us
+	Warning: stonewall: 1 of 3 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[1M file, 128K records, 3 thread(s)]
+	Children see throughput for  3 random readers 	=  18825005.61 kB/sec
+	Parent sees throughput for  3 random readers 	=   1001402.35 kB/sec
+	Min throughput per thread 			=   4335529.32 kB/sec 
+	Max throughput per thread 			=   7854085.81 kB/sec
+	Avg throughput per thread 			=   6275001.87 kB/sec
+	Min xfer 					=       512.00 kB
+	  node1                 2 worker(s) 		=  10970919.80 kB/sec
+	  node2                 1 worker(s) 		=   7854085.81 kB/sec
+	Latency per op: p50 14.9us  p99 60.6us  p99.9 60.6us  max 60.6us
+
+	[1M file, 128K records, 3 thread(s)]
+	Children see throughput for  3 random writers 	=    596696.66 kB/sec
+	Parent sees throughput for  3 random writers 	=    389591.29 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=    325425.66 kB/sec
+	Avg throughput per thread 			=    198898.89 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=    271271.00 kB/sec
+	  node2                 1 worker(s) 		=    325425.66 kB/sec
+	Latency per op: p50 20.6us  p99 55.4us  p99.9 55.4us  max 55.4us
+	Warning: stonewall: 1 of 3 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[1M file, 512K records, 3 thread(s)]
+	Children see throughput for  3 initial writers 	=    485379.14 kB/sec
+	Parent sees throughput for  3 initial writers 	=    199242.53 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=    485379.14 kB/sec
+	Avg throughput per thread 			=    161793.05 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=         0.00 kB/sec
+	  node2                 1 worker(s) 		=    485379.14 kB/sec
+	Latency per op: p50 99.9us  p99 117.2us  p99.9 117.2us  max 117.5us
+	Warning: stonewall: 2 of 3 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[1M file, 512K records, 3 thread(s)]
+	Children see throughput for  3 rewriters 	=    278331.74 kB/sec
+	Parent sees throughput for  3 rewriters 	=    208570.54 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=    278331.74 kB/sec
+	Avg throughput per thread 			=     92777.25 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=    278331.74 kB/sec
+	  node2                 1 worker(s) 		=         0.00 kB/sec
+	Latency per op: p50 77.6us  p99 97.7us  p99.9 97.7us  max 97.7us
+	Warning: stonewall: 2 of 3 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[1M file, 512K records, 3 thread(s)]
+	Children see throughput for  3 readers 	=  12236519.67 kB/sec
+	Parent sees throughput for  3 readers 	=    897028.33 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   7610779.96 kB/sec
+	Avg throughput per thread 			=   4078839.89 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=   4625739.71 kB/sec
+	  node2                 1 worker(s) 		=   7610779.96 kB/sec
+	Latency per op: p50 69.1us  p99 131.8us  p99.9 131.8us  max 131.8us
+	Warning: stonewall: 1 of 3 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[1M file, 512K records, 3 thread(s)]
+	Children see throughput for  3 re-readers 	=   6221331.15 kB/sec
+	Parent sees throughput for  3 re-readers 	=    377733.91 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   6221331.15 kB/sec
+	Avg throughput per thread 			=   2073777.05 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=         0.00 kB/sec
+	  node2                 1 worker(s) 		=   6221331.15 kB/sec
+	Latency per op: p50 57.6us  p99 89.6us  p99.9 89.6us  max 90.0us
+	Warning: stonewall: 2 of 3 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[1M file, 512K records, 3 thread(s)]
+	Children see throughput for  3 random readers 	=  10218570.72 kB/sec
+	Parent sees throughput for  3 random readers 	=   1342907.85 kB/sec
+	Min throughput per thread 			=   2273186.39 kB/sec 
+	Max throughput per thread 			=   4406613.36 kB/sec
+	Avg throughput per thread 			=   3406190.24 kB/sec
+	Min xfer 					=       512.00 kB
+	  node1                 2 worker(s) 		=   7945384.33 kB/sec
+	  node2                 1 worker(s) 		=   2273186.39 kB/sec
+	Latency per op: p50 85.5us  p99 377.3us  p99.9 377.3us  max 377.3us
+	Warning: node spread 3.5x (node1 7.58 GiB/s vs node2 2.17 GiB/s): the aggregate hides a slow node
+
+	[1M file, 512K records, 3 thread(s)]
+	Children see throughput for  3 random writers 	=    701870.13 kB/sec
+	Parent sees throughput for  3 random writers 	=    362158.15 kB/sec
+	Min throughput per thread 			=    129323.50 kB/sec 
+	Max throughput per thread 			=    437018.92 kB/sec
+	Avg throughput per thread 			=    233956.71 kB/sec
+	Min xfer 					=       512.00 kB
+	  node1                 2 worker(s) 		=    264851.21 kB/sec
+	  node2                 1 worker(s) 		=    437018.92 kB/sec
+	Latency per op: p50 113.2us  p99 234.1us  p99.9 234.1us  max 234.1us
+
+	[4M file, 32K records, 3 thread(s)]
+	Children see throughput for  3 initial writers 	=    699612.27 kB/sec
+	Parent sees throughput for  3 initial writers 	=    629354.71 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=    351228.07 kB/sec
+	Avg throughput per thread 			=    233204.09 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=    351228.07 kB/sec
+	  node2                 1 worker(s) 		=    348384.19 kB/sec
+	Latency per op: p50 7.8us  p99 28.0us  p99.9 43.3us  max 43.5us
+	Warning: stonewall: 1 of 3 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[4M file, 32K records, 3 thread(s)]
+	Children see throughput for  3 rewriters 	=    850390.32 kB/sec
+	Parent sees throughput for  3 rewriters 	=    599558.10 kB/sec
+	Min throughput per thread 			=    159692.19 kB/sec 
+	Max throughput per thread 			=    345443.45 kB/sec
+	Avg throughput per thread 			=    283463.44 kB/sec
+	Min xfer 					=       128.00 kB
+	  node1                 2 worker(s) 		=    505135.64 kB/sec
+	  node2                 1 worker(s) 		=    345254.68 kB/sec
+	Latency per op: p50 4.4us  p99 21.9us  p99.9 30.1us  max 30.2us
+	Warning: stonewall: 1 of 3 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[4M file, 32K records, 3 thread(s)]
+	Children see throughput for  3 readers 	=  15846688.68 kB/sec
+	Parent sees throughput for  3 readers 	=   3935163.95 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   8222720.08 kB/sec
+	Avg throughput per thread 			=   5282229.56 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=   7623968.60 kB/sec
+	  node2                 1 worker(s) 		=   8222720.08 kB/sec
+	Latency per op: p50 3.8us  p99 9.3us  p99.9 21.5us  max 21.5us
+	Warning: stonewall: 1 of 3 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[4M file, 32K records, 3 thread(s)]
+	Children see throughput for  3 re-readers 	=  13980901.89 kB/sec
+	Parent sees throughput for  3 re-readers 	=   3362871.68 kB/sec
+	Min throughput per thread 			=    283049.86 kB/sec 
+	Max throughput per thread 			=   6967076.48 kB/sec
+	Avg throughput per thread 			=   4660300.63 kB/sec
+	Min xfer 					=       224.00 kB
+	  node1                 2 worker(s) 		=   7013825.41 kB/sec
+	  node2                 1 worker(s) 		=   6967076.48 kB/sec
+	Latency per op: p50 4.2us  p99 10.2us  p99.9 12.8us  max 12.8us
+	Warning: stonewall: 1 of 3 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[4M file, 32K records, 3 thread(s)]
+	Children see throughput for  3 random readers 	=  17393787.26 kB/sec
+	Parent sees throughput for  3 random readers 	=   4267525.57 kB/sec
+	Min throughput per thread 			=   3478296.31 kB/sec 
+	Max throughput per thread 			=   7517789.59 kB/sec
+	Avg throughput per thread 			=   5797929.09 kB/sec
+	Min xfer 					=      3616.00 kB
+	  node1                 2 worker(s) 		=   9875997.67 kB/sec
+	  node2                 1 worker(s) 		=   7517789.59 kB/sec
+	Latency per op: p50 4.1us  p99 21.1us  p99.9 616.2us  max 616.2us
+
+	[4M file, 32K records, 3 thread(s)]
+	Children see throughput for  3 random writers 	=    760084.81 kB/sec
+	Parent sees throughput for  3 random writers 	=    598633.62 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=    411125.32 kB/sec
+	Avg throughput per thread 			=    253361.60 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=    348959.49 kB/sec
+	  node2                 1 worker(s) 		=    411125.32 kB/sec
+	Latency per op: p50 4.6us  p99 13.0us  p99.9 29.3us  max 29.3us
+	Warning: stonewall: 1 of 3 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[4M file, 128K records, 3 thread(s)]
+	Children see throughput for  3 initial writers 	=   3801582.01 kB/sec
+	Parent sees throughput for  3 initial writers 	=    599151.48 kB/sec
+	Min throughput per thread 			=    323051.14 kB/sec 
+	Max throughput per thread 			=   2353018.67 kB/sec
+	Avg throughput per thread 			=   1267194.00 kB/sec
+	Min xfer 					=      1536.00 kB
+	  node1                 2 worker(s) 		=   3478530.87 kB/sec
+	  node2                 1 worker(s) 		=    323051.14 kB/sec
+	Latency per op: p50 26.5us  p99 823.3us  p99.9 823.3us  max 824.7us
+	Warning: stonewall: 1 of 3 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+	Warning: node spread 10.8x (node1 3.32 GiB/s vs node2 315 MiB/s): the aggregate hides a slow node
+
+	[4M file, 128K records, 3 thread(s)]
+	Children see throughput for  3 rewriters 	=    753329.90 kB/sec
+	Parent sees throughput for  3 rewriters 	=    664002.60 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=    379577.33 kB/sec
+	Avg throughput per thread 			=    251109.97 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=    373752.57 kB/sec
+	  node2                 1 worker(s) 		=    379577.33 kB/sec
+	Latency per op: p50 15.2us  p99 40.7us  p99.9 40.7us  max 40.7us
+	Warning: stonewall: 1 of 3 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[4M file, 128K records, 3 thread(s)]
+	Children see throughput for  3 readers 	=  11619027.06 kB/sec
+	Parent sees throughput for  3 readers 	=   3316391.08 kB/sec
+	Min throughput per thread 			=    423762.48 kB/sec 
+	Max throughput per thread 			=   7158836.69 kB/sec
+	Avg throughput per thread 			=   3873009.02 kB/sec
+	Min xfer 					=       384.00 kB
+	  node1                 2 worker(s) 		=   4460190.37 kB/sec
+	  node2                 1 worker(s) 		=   7158836.69 kB/sec
+	Latency per op: p50 15.4us  p99 617.0us  p99.9 617.0us  max 617.0us
+	Warning: stonewall: 1 of 3 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[4M file, 128K records, 3 thread(s)]
+	Children see throughput for  3 re-readers 	=  11749296.49 kB/sec
+	Parent sees throughput for  3 re-readers 	=   3609691.22 kB/sec
+	Min throughput per thread 			=   2317446.46 kB/sec 
+	Max throughput per thread 			=   6801388.17 kB/sec
+	Avg throughput per thread 			=   3916432.16 kB/sec
+	Min xfer 					=      3712.00 kB
+	  node1                 2 worker(s) 		=   4947908.32 kB/sec
+	  node2                 1 worker(s) 		=   6801388.17 kB/sec
+	Latency per op: p50 16.8us  p99 236.1us  p99.9 236.1us  max 236.1us
+
+	[4M file, 128K records, 3 thread(s)]
+	Children see throughput for  3 random readers 	=   4804539.91 kB/sec
+	Parent sees throughput for  3 random readers 	=   2011790.78 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   4804539.91 kB/sec
+	Avg throughput per thread 			=   1601513.30 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=         0.00 kB/sec
+	  node2                 1 worker(s) 		=   4804539.91 kB/sec
+	Latency per op: p50 16.3us  p99 25.2us  p99.9 25.2us  max 25.2us
+	Warning: stonewall: 2 of 3 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[4M file, 128K records, 3 thread(s)]
+	Children see throughput for  3 random writers 	=   4394760.15 kB/sec
+	Parent sees throughput for  3 random writers 	=    365374.45 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   4062030.59 kB/sec
+	Avg throughput per thread 			=   1464920.05 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=    332729.56 kB/sec
+	  node2                 1 worker(s) 		=   4062030.59 kB/sec
+	Latency per op: p50 20.9us  p99 44.3us  p99.9 44.3us  max 44.3us
+	Warning: stonewall: 2 of 3 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+	Warning: node spread 12.2x (node2 3.87 GiB/s vs node1 325 MiB/s): the aggregate hides a slow node
+
+	[4M file, 512K records, 3 thread(s)]
+	Children see throughput for  3 initial writers 	=   2589321.21 kB/sec
+	Parent sees throughput for  3 initial writers 	=    586414.05 kB/sec
+	Min throughput per thread 			=    308023.38 kB/sec 
+	Max throughput per thread 			=   1972037.13 kB/sec
+	Avg throughput per thread 			=    863107.07 kB/sec
+	Min xfer 					=       512.00 kB
+	  node1                 2 worker(s) 		=   2281297.83 kB/sec
+	  node2                 1 worker(s) 		=    308023.38 kB/sec
+	Latency per op: p50 112.1us  p99 140.3us  p99.9 140.3us  max 140.3us
+	Warning: stonewall: 1 of 3 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+	Warning: node spread 7.4x (node1 2.18 GiB/s vs node2 301 MiB/s): the aggregate hides a slow node
+
+	[4M file, 512K records, 3 thread(s)]
+	Children see throughput for  3 rewriters 	=   2440501.21 kB/sec
+	Parent sees throughput for  3 rewriters 	=    540501.41 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   1827622.81 kB/sec
+	Avg throughput per thread 			=    813500.40 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=    612878.41 kB/sec
+	  node2                 1 worker(s) 		=   1827622.81 kB/sec
+	Latency per op: p50 67.1us  p99 119.1us  p99.9 119.1us  max 119.1us
+	Warning: stonewall: 1 of 3 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+	Warning: node spread 3.0x (node2 1.74 GiB/s vs node1 599 MiB/s): the aggregate hides a slow node
+
+	[4M file, 512K records, 3 thread(s)]
+	Children see throughput for  3 readers 	=  15224242.47 kB/sec
+	Parent sees throughput for  3 readers 	=   3094445.56 kB/sec
+	Min throughput per thread 			=   1847939.60 kB/sec 
+	Max throughput per thread 			=   7121905.25 kB/sec
+	Avg throughput per thread 			=   5074747.49 kB/sec
+	Min xfer 					=      1536.00 kB
+	  node1                 2 worker(s) 		=  13376302.87 kB/sec
+	  node2                 1 worker(s) 		=   1847939.60 kB/sec
+	Latency per op: p50 65.3us  p99 544.8us  p99.9 544.8us  max 546.7us
+	Warning: stonewall: 1 of 3 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+	Warning: node spread 7.2x (node1 12.8 GiB/s vs node2 1.76 GiB/s): the aggregate hides a slow node
+
+	[4M file, 512K records, 3 thread(s)]
+	Children see throughput for  3 re-readers 	=  15101556.68 kB/sec
+	Parent sees throughput for  3 re-readers 	=   3276110.71 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   7818315.78 kB/sec
+	Avg throughput per thread 			=   5033852.23 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=   7818315.78 kB/sec
+	  node2                 1 worker(s) 		=   7283240.90 kB/sec
+	Latency per op: p50 60.2us  p99 100.8us  p99.9 100.8us  max 100.8us
+	Warning: stonewall: 1 of 3 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[4M file, 512K records, 3 thread(s)]
+	Children see throughput for  3 random readers 	=  16521124.23 kB/sec
+	Parent sees throughput for  3 random readers 	=   3260780.44 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   8342226.82 kB/sec
+	Avg throughput per thread 			=   5507041.41 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=   8178897.41 kB/sec
+	  node2                 1 worker(s) 		=   8342226.82 kB/sec
+	Latency per op: p50 57.6us  p99 77.1us  p99.9 77.1us  max 77.1us
+	Warning: stonewall: 1 of 3 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[4M file, 512K records, 3 thread(s)]
+	Children see throughput for  3 random writers 	=   5147484.91 kB/sec
+	Parent sees throughput for  3 random writers 	=    524773.73 kB/sec
+	Min throughput per thread 			=    330116.68 kB/sec 
+	Max throughput per thread 			=   4365254.73 kB/sec
+	Avg throughput per thread 			=   1715828.30 kB/sec
+	Min xfer 					=       512.00 kB
+	  node1                 2 worker(s) 		=   4695371.42 kB/sec
+	  node2                 1 worker(s) 		=    452113.50 kB/sec
+	Latency per op: p50 85.5us  p99 856.1us  p99.9 856.1us  max 857.9us
+	Warning: stonewall: 1 of 3 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+	Warning: node spread 10.4x (node1 4.48 GiB/s vs node2 442 MiB/s): the aggregate hides a slow node
+
+	[16M file, 32K records, 3 thread(s)]
+	Children see throughput for  3 initial writers 	=   4054962.10 kB/sec
+	Parent sees throughput for  3 initial writers 	=    684254.31 kB/sec
+	Min throughput per thread 			=    352251.20 kB/sec 
+	Max throughput per thread 			=   1970592.57 kB/sec
+	Avg throughput per thread 			=   1351654.03 kB/sec
+	Min xfer 					=      6880.00 kB
+	  node1                 2 worker(s) 		=   3702710.91 kB/sec
+	  node2                 1 worker(s) 		=    352251.20 kB/sec
+	Latency per op: p50 7.9us  p99 27.3us  p99.9 38.7us  max 70.6us
+	Warning: stonewall: 1 of 3 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+	Warning: node spread 10.5x (node1 3.53 GiB/s vs node2 344 MiB/s): the aggregate hides a slow node
+
+	[16M file, 32K records, 3 thread(s)]
+	Children see throughput for  3 rewriters 	=    778271.28 kB/sec
+	Parent sees throughput for  3 rewriters 	=    753432.57 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=    389188.00 kB/sec
+	Avg throughput per thread 			=    259423.76 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=    389188.00 kB/sec
+	  node2                 1 worker(s) 		=    389083.28 kB/sec
+	Latency per op: p50 5.3us  p99 15.4us  p99.9 40.2us  max 46.2us
+	Warning: stonewall: 1 of 3 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[16M file, 32K records, 3 thread(s)]
+	Children see throughput for  3 readers 	=  12854386.54 kB/sec
+	Parent sees throughput for  3 readers 	=   8410789.88 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   6820826.33 kB/sec
+	Avg throughput per thread 			=   4284795.51 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=   6820826.33 kB/sec
+	  node2                 1 worker(s) 		=   6033560.21 kB/sec
+	Latency per op: p50 4.4us  p99 13.8us  p99.9 39.2us  max 43.4us
+	Warning: stonewall: 1 of 3 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[16M file, 32K records, 3 thread(s)]
+	Children see throughput for  3 re-readers 	=  12414847.83 kB/sec
+	Parent sees throughput for  3 re-readers 	=   7139190.69 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   6266218.68 kB/sec
+	Avg throughput per thread 			=   4138282.61 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=   6266218.68 kB/sec
+	  node2                 1 worker(s) 		=   6148629.15 kB/sec
+	Latency per op: p50 4.9us  p99 8.8us  p99.9 33.5us  max 44.7us
+	Warning: stonewall: 1 of 3 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[16M file, 32K records, 3 thread(s)]
+	Children see throughput for  3 random readers 	=  13012517.29 kB/sec
+	Parent sees throughput for  3 random readers 	=   7835853.86 kB/sec
+	Min throughput per thread 			=   2541418.73 kB/sec 
+	Max throughput per thread 			=   6532283.85 kB/sec
+	Avg throughput per thread 			=   4337505.76 kB/sec
+	Min xfer 					=     10688.00 kB
+	  node1                 2 worker(s) 		=   6480233.44 kB/sec
+	  node2                 1 worker(s) 		=   6532283.85 kB/sec
+	Latency per op: p50 4.6us  p99 11.8us  p99.9 38.1us  max 1.68ms
+
+	[16M file, 32K records, 3 thread(s)]
+	Children see throughput for  3 random writers 	=   3984530.44 kB/sec
+	Parent sees throughput for  3 random writers 	=    717661.95 kB/sec
+	Min throughput per thread 			=    394506.73 kB/sec 
+	Max throughput per thread 			=   2307774.47 kB/sec
+	Avg throughput per thread 			=   1328176.81 kB/sec
+	Min xfer 					=      7584.00 kB
+	  node1                 2 worker(s) 		=   3590023.71 kB/sec
+	  node2                 1 worker(s) 		=    394506.73 kB/sec
+	Latency per op: p50 6.0us  p99 21.4us  p99.9 1.76ms  max 1.76ms
+	Warning: stonewall: 2 of 3 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+	Warning: node spread 9.1x (node1 3.42 GiB/s vs node2 385 MiB/s): the aggregate hides a slow node
+
+	[16M file, 128K records, 3 thread(s)]
+	Children see throughput for  3 initial writers 	=   2459941.29 kB/sec
+	Parent sees throughput for  3 initial writers 	=    710839.32 kB/sec
+	Min throughput per thread 			=    535489.29 kB/sec 
+	Max throughput per thread 			=   1008763.75 kB/sec
+	Avg throughput per thread 			=    819980.43 kB/sec
+	Min xfer 					=      9088.00 kB
+	  node1                 2 worker(s) 		=   1544253.03 kB/sec
+	  node2                 1 worker(s) 		=    915688.26 kB/sec
+	Latency per op: p50 25.7us  p99 497.7us  p99.9 4.42ms  max 4.44ms
+
+	[16M file, 128K records, 3 thread(s)]
+	Children see throughput for  3 rewriters 	=   6293462.90 kB/sec
+	Parent sees throughput for  3 rewriters 	=    787029.98 kB/sec
+	Min throughput per thread 			=    451395.15 kB/sec 
+	Max throughput per thread 			=   5068454.41 kB/sec
+	Avg throughput per thread 			=   2097820.97 kB/sec
+	Min xfer 					=      2304.00 kB
+	  node1                 2 worker(s) 		=   5519849.57 kB/sec
+	  node2                 1 worker(s) 		=    773613.34 kB/sec
+	Latency per op: p50 15.7us  p99 152.6us  p99.9 162.8us  max 163.5us
+	Warning: stonewall: 1 of 3 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+	Warning: node spread 7.1x (node1 5.26 GiB/s vs node2 755 MiB/s): the aggregate hides a slow node
+
+	[16M file, 128K records, 3 thread(s)]
+	Children see throughput for  3 readers 	=  18451551.40 kB/sec
+	Parent sees throughput for  3 readers 	=   7854929.27 kB/sec
+	Min throughput per thread 			=   5091625.98 kB/sec 
+	Max throughput per thread 			=   7419711.87 kB/sec
+	Avg throughput per thread 			=   6150517.13 kB/sec
+	Min xfer 					=     10496.00 kB
+	  node1                 2 worker(s) 		=  11031839.53 kB/sec
+	  node2                 1 worker(s) 		=   7419711.87 kB/sec
+	Latency per op: p50 15.3us  p99 68.1us  p99.9 126.5us  max 126.5us
+
+	[16M file, 128K records, 3 thread(s)]
+	Children see throughput for  3 re-readers 	=  12284936.41 kB/sec
+	Parent sees throughput for  3 re-readers 	=   7852656.01 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   7168433.69 kB/sec
+	Avg throughput per thread 			=   4094978.80 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=   7168433.69 kB/sec
+	  node2                 1 worker(s) 		=   5116502.72 kB/sec
+	Latency per op: p50 16.1us  p99 58.6us  p99.9 85.5us  max 85.9us
+	Warning: stonewall: 1 of 3 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[16M file, 128K records, 3 thread(s)]
+	Children see throughput for  3 random readers 	=  10678143.64 kB/sec
+	Parent sees throughput for  3 random readers 	=   5762891.50 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   5383768.43 kB/sec
+	Avg throughput per thread 			=   3559381.21 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=  10678143.64 kB/sec
+	  node2                 1 worker(s) 		=         0.00 kB/sec
+	Latency per op: p50 18.6us  p99 59.1us  p99.9 68.0us  max 68.0us
+	Warning: stonewall: 1 of 3 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[16M file, 128K records, 3 thread(s)]
+	Children see throughput for  3 random writers 	=   6155599.37 kB/sec
+	Parent sees throughput for  3 random writers 	=    781012.58 kB/sec
+	Min throughput per thread 			=    362348.59 kB/sec 
+	Max throughput per thread 			=   5429959.71 kB/sec
+	Avg throughput per thread 			=   2051866.46 kB/sec
+	Min xfer 					=      4736.00 kB
+	  node1                 2 worker(s) 		=   5792308.30 kB/sec
+	  node2                 1 worker(s) 		=    363291.07 kB/sec
+	Latency per op: p50 24.7us  p99 85.5us  p99.9 171.0us  max 171.5us
+	Warning: stonewall: 1 of 3 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+	Warning: node spread 15.9x (node1 5.52 GiB/s vs node2 355 MiB/s): the aggregate hides a slow node
+
+	[16M file, 512K records, 3 thread(s)]
+	Children see throughput for  3 initial writers 	=   5530925.73 kB/sec
+	Parent sees throughput for  3 initial writers 	=    976041.92 kB/sec
+	Min throughput per thread 			=    360984.32 kB/sec 
+	Max throughput per thread 			=   4789843.46 kB/sec
+	Avg throughput per thread 			=   1843641.91 kB/sec
+	Min xfer 					=     13312.00 kB
+	  node1                 2 worker(s) 		=   5150827.78 kB/sec
+	  node2                 1 worker(s) 		=    380097.95 kB/sec
+	Latency per op: p50 94.7us  p99 1.98ms  p99.9 1.98ms  max 1.98ms
+	Warning: node spread 13.6x (node1 4.91 GiB/s vs node2 371 MiB/s): the aggregate hides a slow node
+
+	[16M file, 512K records, 3 thread(s)]
+	Children see throughput for  3 rewriters 	=    782192.27 kB/sec
+	Parent sees throughput for  3 rewriters 	=    739675.47 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=    391142.07 kB/sec
+	Avg throughput per thread 			=    260730.76 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=    391142.07 kB/sec
+	  node2                 1 worker(s) 		=    391050.19 kB/sec
+	Latency per op: p50 71.2us  p99 133.8us  p99.9 133.8us  max 133.8us
+	Warning: stonewall: 1 of 3 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[16M file, 512K records, 3 thread(s)]
+	Children see throughput for  3 readers 	=  15756151.72 kB/sec
+	Parent sees throughput for  3 readers 	=   7086878.47 kB/sec
+	Min throughput per thread 			=   4488808.94 kB/sec 
+	Max throughput per thread 			=   5911958.58 kB/sec
+	Avg throughput per thread 			=   5252050.57 kB/sec
+	Min xfer 					=      4096.00 kB
+	  node1                 2 worker(s) 		=  11267342.78 kB/sec
+	  node2                 1 worker(s) 		=   4488808.94 kB/sec
+	Latency per op: p50 71.2us  p99 152.6us  p99.9 152.6us  max 153.0us
+	Warning: stonewall: 1 of 3 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+	Warning: node spread 2.5x (node1 10.7 GiB/s vs node2 4.28 GiB/s): the aggregate hides a slow node
+
+	[16M file, 512K records, 3 thread(s)]
+	Children see throughput for  3 re-readers 	=  14861541.53 kB/sec
+	Parent sees throughput for  3 re-readers 	=   8312732.04 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   7458555.49 kB/sec
+	Avg throughput per thread 			=   4953847.18 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=   7458555.49 kB/sec
+	  node2                 1 worker(s) 		=   7402986.05 kB/sec
+	Latency per op: p50 64.8us  p99 102.4us  p99.9 102.4us  max 102.4us
+	Warning: stonewall: 1 of 3 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[16M file, 512K records, 3 thread(s)]
+	Children see throughput for  3 random readers 	=  12558575.36 kB/sec
+	Parent sees throughput for  3 random readers 	=   7575075.07 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   7643819.65 kB/sec
+	Avg throughput per thread 			=   4186191.79 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=   7643819.65 kB/sec
+	  node2                 1 worker(s) 		=   4914755.71 kB/sec
+	Latency per op: p50 68.1us  p99 118.8us  p99.9 118.8us  max 118.8us
+	Warning: stonewall: 1 of 3 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[16M file, 512K records, 3 thread(s)]
+	Children see throughput for  3 random writers 	=   7408901.56 kB/sec
+	Parent sees throughput for  3 random writers 	=    874954.25 kB/sec
+	Min throughput per thread 			=    377488.02 kB/sec 
+	Max throughput per thread 			=   6653784.29 kB/sec
+	Avg throughput per thread 			=   2469633.85 kB/sec
+	Min xfer 					=      6656.00 kB
+	  node1                 2 worker(s) 		=   7031413.54 kB/sec
+	  node2                 1 worker(s) 		=    377488.02 kB/sec
+	Latency per op: p50 83.5us  p99 903.3us  p99.9 903.3us  max 903.3us
+	Warning: stonewall: 1 of 3 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+	Warning: node spread 18.6x (node1 6.71 GiB/s vs node2 369 MiB/s): the aggregate hides a slow node
+
+	[1M file, 32K records, 4 thread(s)]
+	Children see throughput for  4 initial writers 	=   2612076.23 kB/sec
+	Parent sees throughput for  4 initial writers 	=    317570.49 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   2170521.60 kB/sec
+	Avg throughput per thread 			=    653019.06 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=   2170521.60 kB/sec
+	  node2                 1 worker(s) 		=    218668.20 kB/sec
+	  node3                 1 worker(s) 		=    222886.43 kB/sec
+	Latency per op: p50 8.6us  p99 31.6us  p99.9 31.6us  max 31.7us
+	Warning: stonewall: 2 of 4 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+	Warning: node spread 9.9x (node1 2.07 GiB/s vs node2 214 MiB/s): the aggregate hides a slow node
+
+	[1M file, 32K records, 4 thread(s)]
+	Children see throughput for  4 rewriters 	=    494170.16 kB/sec
+	Parent sees throughput for  4 rewriters 	=    331036.34 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=    247258.96 kB/sec
+	Avg throughput per thread 			=    123542.54 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=    247258.96 kB/sec
+	  node2                 1 worker(s) 		=    246911.20 kB/sec
+	  node3                 1 worker(s) 		=         0.00 kB/sec
+	Latency per op: p50 5.5us  p99 33.0us  p99.9 33.0us  max 33.2us
+	Warning: stonewall: 2 of 4 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[1M file, 32K records, 4 thread(s)]
+	Children see throughput for  4 readers 	=  12373767.01 kB/sec
+	Parent sees throughput for  4 readers 	=    639819.91 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   6695655.02 kB/sec
+	Avg throughput per thread 			=   3093441.75 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=     71914.52 kB/sec
+	  node2                 1 worker(s) 		=   6695655.02 kB/sec
+	  node3                 1 worker(s) 		=   5606197.48 kB/sec
+	Latency per op: p50 3.9us  p99 1.63ms  p99.9 1.63ms  max 1.63ms
+	Warning: stonewall: 2 of 4 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+	Warning: node spread 93.1x (node2 6.39 GiB/s vs node1 70.2 MiB/s): the aggregate hides a slow node
+
+	[1M file, 32K records, 4 thread(s)]
+	Children see throughput for  4 re-readers 	=  12867973.97 kB/sec
+	Parent sees throughput for  4 re-readers 	=    773102.09 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   6696399.38 kB/sec
+	Avg throughput per thread 			=   3216993.49 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=         0.00 kB/sec
+	  node2                 1 worker(s) 		=   6696399.38 kB/sec
+	  node3                 1 worker(s) 		=   6171574.60 kB/sec
+	Latency per op: p50 4.1us  p99 22.1us  p99.9 22.1us  max 22.1us
+	Warning: stonewall: 2 of 4 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[1M file, 32K records, 4 thread(s)]
+	Children see throughput for  4 random readers 	=  13607138.88 kB/sec
+	Parent sees throughput for  4 random readers 	=    516377.72 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   6932737.55 kB/sec
+	Avg throughput per thread 			=   3401784.72 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=   6932737.55 kB/sec
+	  node2                 1 worker(s) 		=   6674401.32 kB/sec
+	  node3                 1 worker(s) 		=         0.00 kB/sec
+	Latency per op: p50 4.2us  p99 21.6us  p99.9 21.6us  max 21.6us
+	Warning: stonewall: 2 of 4 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[1M file, 32K records, 4 thread(s)]
+	Children see throughput for  4 random writers 	=   6953975.00 kB/sec
+	Parent sees throughput for  4 random writers 	=    415207.63 kB/sec
+	Min throughput per thread 			=    199062.66 kB/sec 
+	Max throughput per thread 			=   4630560.09 kB/sec
+	Avg throughput per thread 			=   1738493.75 kB/sec
+	Min xfer 					=       448.00 kB
+	  node1                 2 worker(s) 		=   4834662.71 kB/sec
+	  node2                 1 worker(s) 		=    199062.66 kB/sec
+	  node3                 1 worker(s) 		=   1920249.63 kB/sec
+	Latency per op: p50 6.0us  p99 81.1us  p99.9 81.1us  max 81.1us
+	Warning: stonewall: 1 of 4 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+	Warning: node spread 24.3x (node1 4.61 GiB/s vs node2 194 MiB/s): the aggregate hides a slow node
+
+	[1M file, 128K records, 4 thread(s)]
+	Children see throughput for  4 initial writers 	=   2742444.24 kB/sec
+	Parent sees throughput for  4 initial writers 	=    507845.97 kB/sec
+	Min throughput per thread 			=    222510.02 kB/sec 
+	Max throughput per thread 			=   1992962.35 kB/sec
+	Avg throughput per thread 			=    685611.06 kB/sec
+	Min xfer 					=       384.00 kB
+	  node1                 2 worker(s) 		=   2253940.71 kB/sec
+	  node2                 1 worker(s) 		=    222510.02 kB/sec
+	  node3                 1 worker(s) 		=    265993.51 kB/sec
+	Latency per op: p50 40.7us  p99 183.2us  p99.9 183.2us  max 183.2us
+	Warning: stonewall: 1 of 4 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+	Warning: node spread 10.1x (node1 2.15 GiB/s vs node2 217 MiB/s): the aggregate hides a slow node
+
+	[1M file, 128K records, 4 thread(s)]
+	Children see throughput for  4 rewriters 	=   4432900.27 kB/sec
+	Parent sees throughput for  4 rewriters 	=    578059.08 kB/sec
+	Min throughput per thread 			=    248435.03 kB/sec 
+	Max throughput per thread 			=   3642510.37 kB/sec
+	Avg throughput per thread 			=   1108225.07 kB/sec
+	Min xfer 					=       640.00 kB
+	  node1                 2 worker(s) 		=   3894870.52 kB/sec
+	  node2                 1 worker(s) 		=    248435.03 kB/sec
+	  node3                 1 worker(s) 		=    289594.73 kB/sec
+	Latency per op: p50 23.7us  p99 561.2us  p99.9 561.2us  max 561.2us
+	Warning: node spread 15.7x (node1 3.71 GiB/s vs node2 243 MiB/s): the aggregate hides a slow node
+
+	[1M file, 128K records, 4 thread(s)]
+	Children see throughput for  4 readers 	=  32597053.70 kB/sec
+	Parent sees throughput for  4 readers 	=   1072068.91 kB/sec
+	Min throughput per thread 			=   5857426.58 kB/sec 
+	Max throughput per thread 			=   9731250.24 kB/sec
+	Avg throughput per thread 			=   8149263.43 kB/sec
+	Min xfer 					=       640.00 kB
+	  node1                 2 worker(s) 		=  15588676.81 kB/sec
+	  node2                 1 worker(s) 		=   9330891.26 kB/sec
+	  node3                 1 worker(s) 		=   7677485.62 kB/sec
+	Latency per op: p50 12.7us  p99 38.1us  p99.9 38.1us  max 38.3us
+	Warning: node spread 2.0x (node1 14.9 GiB/s vs node3 7.32 GiB/s): the aggregate hides a slow node
+
+	[1M file, 128K records, 4 thread(s)]
+	Children see throughput for  4 re-readers 	=  16987149.73 kB/sec
+	Parent sees throughput for  4 re-readers 	=   1058647.96 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   9159540.59 kB/sec
+	Avg throughput per thread 			=   4246787.43 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=   7827609.14 kB/sec
+	  node2                 1 worker(s) 		=   9159540.59 kB/sec
+	  node3                 1 worker(s) 		=         0.00 kB/sec
+	Latency per op: p50 12.9us  p99 36.0us  p99.9 36.0us  max 36.0us
+	Warning: stonewall: 2 of 4 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[1M file, 128K records, 4 thread(s)]
+	Children see throughput for  4 random readers 	=  17952624.36 kB/sec
+	Parent sees throughput for  4 random readers 	=   1004384.37 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=  10045715.86 kB/sec
+	Avg throughput per thread 			=   4488156.09 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=   7906908.51 kB/sec
+	  node2                 1 worker(s) 		=  10045715.86 kB/sec
+	  node3                 1 worker(s) 		=         0.00 kB/sec
+	Latency per op: p50 12.5us  p99 31.1us  p99.9 31.1us  max 31.1us
+	Warning: stonewall: 2 of 4 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[1M file, 128K records, 4 thread(s)]
+	Children see throughput for  4 random writers 	=    398082.62 kB/sec
+	Parent sees throughput for  4 random writers 	=    283354.94 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=    200414.22 kB/sec
+	Avg throughput per thread 			=     99520.65 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=    200414.22 kB/sec
+	  node2                 1 worker(s) 		=         0.00 kB/sec
+	  node3                 1 worker(s) 		=    197668.40 kB/sec
+	Latency per op: p50 18.8us  p99 73.2us  p99.9 73.2us  max 73.5us
+	Warning: stonewall: 2 of 4 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[1M file, 512K records, 4 thread(s)]
+	Children see throughput for  4 initial writers 	=    748695.51 kB/sec
+	Parent sees throughput for  4 initial writers 	=    508043.61 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=    266715.70 kB/sec
+	Avg throughput per thread 			=    187173.88 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=    266715.70 kB/sec
+	  node2                 1 worker(s) 		=    239951.73 kB/sec
+	  node3                 1 worker(s) 		=    242028.08 kB/sec
+	Latency per op: p50 132.1us  p99 142.3us  p99.9 142.3us  max 143.1us
+	Warning: stonewall: 1 of 4 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[1M file, 512K records, 4 thread(s)]
+	Children see throughput for  4 rewriters 	=    501169.65 kB/sec
+	Parent sees throughput for  4 rewriters 	=    337925.24 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=    252024.44 kB/sec
+	Avg throughput per thread 			=    125292.41 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=         0.00 kB/sec
+	  node2                 1 worker(s) 		=    249145.21 kB/sec
+	  node3                 1 worker(s) 		=    252024.44 kB/sec
+	Latency per op: p50 60.7us  p99 69.1us  p99.9 69.1us  max 69.6us
+	Warning: stonewall: 2 of 4 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[1M file, 512K records, 4 thread(s)]
+	Children see throughput for  4 readers 	=  12387411.03 kB/sec
+	Parent sees throughput for  4 readers 	=    892468.45 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   6796670.69 kB/sec
+	Avg throughput per thread 			=   3096852.76 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=   5590740.34 kB/sec
+	  node2                 1 worker(s) 		=         0.00 kB/sec
+	  node3                 1 worker(s) 		=   6796670.69 kB/sec
+	Latency per op: p50 61.2us  p99 119.3us  p99.9 119.3us  max 119.8us
+	Warning: stonewall: 2 of 4 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[1M file, 512K records, 4 thread(s)]
+	Children see throughput for  4 re-readers 	=  16826459.62 kB/sec
+	Parent sees throughput for  4 re-readers 	=   1091234.80 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   8539524.49 kB/sec
+	Avg throughput per thread 			=   4206614.90 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=   8539524.49 kB/sec
+	  node2                 1 worker(s) 		=   8286935.13 kB/sec
+	  node3                 1 worker(s) 		=         0.00 kB/sec
+	Latency per op: p50 57.1us  p99 75.1us  p99.9 75.1us  max 75.1us
+	Warning: stonewall: 2 of 4 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[1M file, 512K records, 4 thread(s)]
+	Children see throughput for  4 random readers 	=  20693443.27 kB/sec
+	Parent sees throughput for  4 random readers 	=   1646922.72 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   8316616.18 kB/sec
+	Avg throughput per thread 			=   5173360.82 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=   6943832.26 kB/sec
+	  node2                 1 worker(s) 		=   5432994.83 kB/sec
+	  node3                 1 worker(s) 		=   8316616.18 kB/sec
+	Latency per op: p50 69.1us  p99 114.9us  p99.9 114.9us  max 114.9us
+	Warning: stonewall: 1 of 4 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[1M file, 512K records, 4 thread(s)]
+	Children see throughput for  4 random writers 	=    475496.97 kB/sec
+	Parent sees throughput for  4 random writers 	=    317922.13 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=    238347.78 kB/sec
+	Avg throughput per thread 			=    118874.24 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=    238347.78 kB/sec
+	  node2                 1 worker(s) 		=    237149.19 kB/sec
+	  node3                 1 worker(s) 		=         0.00 kB/sec
+	Latency per op: p50 73.2us  p99 84.2us  p99.9 84.2us  max 84.2us
+	Warning: stonewall: 2 of 4 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[4M file, 32K records, 4 thread(s)]
+	Children see throughput for  4 initial writers 	=   3487391.21 kB/sec
+	Parent sees throughput for  4 initial writers 	=    709500.90 kB/sec
+	Min throughput per thread 			=    259355.66 kB/sec 
+	Max throughput per thread 			=   2257969.33 kB/sec
+	Avg throughput per thread 			=    871847.80 kB/sec
+	Min xfer 					=      2400.00 kB
+	  node1                 2 worker(s) 		=   2517324.99 kB/sec
+	  node2                 1 worker(s) 		=    692852.25 kB/sec
+	  node3                 1 worker(s) 		=    277213.97 kB/sec
+	Latency per op: p50 8.6us  p99 54.0us  p99.9 2.21ms  max 2.21ms
+	Warning: node spread 9.1x (node1 2.4 GiB/s vs node3 271 MiB/s): the aggregate hides a slow node
+
+	[4M file, 32K records, 4 thread(s)]
+	Children see throughput for  4 rewriters 	=   6714342.70 kB/sec
+	Parent sees throughput for  4 rewriters 	=    650868.48 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   6154638.73 kB/sec
+	Avg throughput per thread 			=   1678585.68 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=   6427014.76 kB/sec
+	  node2                 1 worker(s) 		=    287327.94 kB/sec
+	  node3                 1 worker(s) 		=         0.00 kB/sec
+	Latency per op: p50 4.9us  p99 22.4us  p99.9 39.2us  max 39.2us
+	Warning: stonewall: 1 of 4 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[4M file, 32K records, 4 thread(s)]
+	Children see throughput for  4 readers 	=  22787041.61 kB/sec
+	Parent sees throughput for  4 readers 	=   3725315.01 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   7918663.57 kB/sec
+	Avg throughput per thread 			=   5696760.40 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=   7918663.57 kB/sec
+	  node2                 1 worker(s) 		=   7344595.29 kB/sec
+	  node3                 1 worker(s) 		=   7523782.76 kB/sec
+	Latency per op: p50 3.9us  p99 13.1us  p99.9 30.6us  max 30.7us
+	Warning: stonewall: 1 of 4 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[4M file, 32K records, 4 thread(s)]
+	Children see throughput for  4 re-readers 	=  27251047.19 kB/sec
+	Parent sees throughput for  4 re-readers 	=   3816298.83 kB/sec
+	Min throughput per thread 			=   6677023.44 kB/sec 
+	Max throughput per thread 			=   6919987.64 kB/sec
+	Avg throughput per thread 			=   6812761.80 kB/sec
+	Min xfer 					=      2688.00 kB
+	  node1                 2 worker(s) 		=  13597011.09 kB/sec
+	  node2                 1 worker(s) 		=   6837378.56 kB/sec
+	  node3                 1 worker(s) 		=   6816657.54 kB/sec
+	Latency per op: p50 4.2us  p99 23.2us  p99.9 35.1us  max 35.2us
+
+	[4M file, 32K records, 4 thread(s)]
+	Children see throughput for  4 random readers 	=  12289746.66 kB/sec
+	Parent sees throughput for  4 random readers 	=   2612507.17 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   7964269.67 kB/sec
+	Avg throughput per thread 			=   3072436.66 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=   4325476.98 kB/sec
+	  node2                 1 worker(s) 		=         0.00 kB/sec
+	  node3                 1 worker(s) 		=   7964269.67 kB/sec
+	Latency per op: p50 4.0us  p99 41.2us  p99.9 70.7us  max 70.7us
+	Warning: stonewall: 2 of 4 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[4M file, 32K records, 4 thread(s)]
+	Children see throughput for  4 random writers 	=   6037808.76 kB/sec
+	Parent sees throughput for  4 random writers 	=    552380.74 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   5551107.55 kB/sec
+	Avg throughput per thread 			=   1509452.19 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=   5795609.89 kB/sec
+	  node2                 1 worker(s) 		=    242198.87 kB/sec
+	  node3                 1 worker(s) 		=         0.00 kB/sec
+	Latency per op: p50 4.9us  p99 43.8us  p99.9 66.0us  max 66.3us
+	Warning: stonewall: 1 of 4 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[4M file, 128K records, 4 thread(s)]
+	Children see throughput for  4 initial writers 	=   2608164.03 kB/sec
+	Parent sees throughput for  4 initial writers 	=    442647.66 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   2114898.47 kB/sec
+	Avg throughput per thread 			=    652041.01 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=   2362327.56 kB/sec
+	  node2                 1 worker(s) 		=    245836.47 kB/sec
+	  node3                 1 worker(s) 		=         0.00 kB/sec
+	Latency per op: p50 25.5us  p99 59.1us  p99.9 59.1us  max 59.4us
+	Warning: stonewall: 2 of 4 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[4M file, 128K records, 4 thread(s)]
+	Children see throughput for  4 rewriters 	=   3911415.60 kB/sec
+	Parent sees throughput for  4 rewriters 	=    492939.68 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   3374904.42 kB/sec
+	Avg throughput per thread 			=    977853.90 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=    263080.92 kB/sec
+	  node2                 1 worker(s) 		=    273430.26 kB/sec
+	  node3                 1 worker(s) 		=   3374904.42 kB/sec
+	Latency per op: p50 14.1us  p99 64.0us  p99.9 64.0us  max 64.0us
+	Warning: stonewall: 2 of 4 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+	Warning: node spread 12.8x (node3 3.22 GiB/s vs node1 257 MiB/s): the aggregate hides a slow node
+
+	[4M file, 128K records, 4 thread(s)]
+	Children see throughput for  4 readers 	=  22848575.80 kB/sec
+	Parent sees throughput for  4 readers 	=   3484303.76 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   7776368.65 kB/sec
+	Avg throughput per thread 			=   5712143.95 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=   7664799.74 kB/sec
+	  node2                 1 worker(s) 		=   7407407.41 kB/sec
+	  node3                 1 worker(s) 		=   7776368.65 kB/sec
+	Latency per op: p50 14.9us  p99 54.8us  p99.9 54.8us  max 54.8us
+	Warning: stonewall: 1 of 4 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[4M file, 128K records, 4 thread(s)]
+	Children see throughput for  4 re-readers 	=  20193231.57 kB/sec
+	Parent sees throughput for  4 re-readers 	=   3249812.72 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   8523637.70 kB/sec
+	Avg throughput per thread 			=   5048307.89 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=  14571444.95 kB/sec
+	  node2                 1 worker(s) 		=   5621786.62 kB/sec
+	  node3                 1 worker(s) 		=         0.00 kB/sec
+	Latency per op: p50 15.2us  p99 207.8us  p99.9 207.8us  max 207.8us
+	Warning: stonewall: 1 of 4 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[4M file, 128K records, 4 thread(s)]
+	Children see throughput for  4 random readers 	=  19564230.96 kB/sec
+	Parent sees throughput for  4 random readers 	=   4388231.34 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   7416568.14 kB/sec
+	Avg throughput per thread 			=   4891057.74 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=   7400394.59 kB/sec
+	  node2                 1 worker(s) 		=   7416568.14 kB/sec
+	  node3                 1 worker(s) 		=   4747268.23 kB/sec
+	Latency per op: p50 16.3us  p99 71.2us  p99.9 71.2us  max 71.4us
+	Warning: stonewall: 1 of 4 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[4M file, 128K records, 4 thread(s)]
+	Children see throughput for  4 random writers 	=   4883212.06 kB/sec
+	Parent sees throughput for  4 random writers 	=    699615.81 kB/sec
+	Min throughput per thread 			=    218931.69 kB/sec 
+	Max throughput per thread 			=   4193963.93 kB/sec
+	Avg throughput per thread 			=   1220803.01 kB/sec
+	Min xfer 					=      2432.00 kB
+	  node1                 2 worker(s) 		=   4412895.62 kB/sec
+	  node2                 1 worker(s) 		=    230579.59 kB/sec
+	  node3                 1 worker(s) 		=    239736.84 kB/sec
+	Latency per op: p50 18.6us  p99 60.2us  p99.9 60.2us  max 60.4us
+	Warning: node spread 19.1x (node1 4.21 GiB/s vs node2 225 MiB/s): the aggregate hides a slow node
+
+	[4M file, 512K records, 4 thread(s)]
+	Children see throughput for  4 initial writers 	=   4370687.13 kB/sec
+	Parent sees throughput for  4 initial writers 	=    665829.93 kB/sec
+	Min throughput per thread 			=    259721.63 kB/sec 
+	Max throughput per thread 			=   2197924.85 kB/sec
+	Avg throughput per thread 			=   1092671.78 kB/sec
+	Min xfer 					=       512.00 kB
+	  node1                 2 worker(s) 		=   1913040.65 kB/sec
+	  node2                 1 worker(s) 		=    259721.63 kB/sec
+	  node3                 1 worker(s) 		=   2197924.85 kB/sec
+	Latency per op: p50 105.0us  p99 954.4us  p99.9 954.4us  max 958.3us
+	Warning: stonewall: 1 of 4 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+	Warning: node spread 8.5x (node3 2.1 GiB/s vs node2 254 MiB/s): the aggregate hides a slow node
+
+	[4M file, 512K records, 4 thread(s)]
+	Children see throughput for  4 rewriters 	=    829978.42 kB/sec
+	Parent sees throughput for  4 rewriters 	=    721843.18 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=    279092.82 kB/sec
+	Avg throughput per thread 			=    207494.61 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=    279092.82 kB/sec
+	  node2                 1 worker(s) 		=    277865.93 kB/sec
+	  node3                 1 worker(s) 		=    273019.67 kB/sec
+	Latency per op: p50 60.2us  p99 708.6us  p99.9 708.6us  max 710.5us
+	Warning: stonewall: 1 of 4 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[4M file, 512K records, 4 thread(s)]
+	Children see throughput for  4 readers 	=   8025439.05 kB/sec
+	Parent sees throughput for  4 readers 	=   1962420.32 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   5585837.94 kB/sec
+	Avg throughput per thread 			=   2006359.76 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=   5585837.94 kB/sec
+	  node2                 1 worker(s) 		=         0.00 kB/sec
+	  node3                 1 worker(s) 		=   2439601.11 kB/sec
+	Latency per op: p50 67.1us  p99 377.5us  p99.9 377.5us  max 377.5us
+	Warning: stonewall: 2 of 4 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[4M file, 512K records, 4 thread(s)]
+	Children see throughput for  4 re-readers 	=  16328562.17 kB/sec
+	Parent sees throughput for  4 re-readers 	=   3027894.32 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   7889424.78 kB/sec
+	Avg throughput per thread 			=   4082140.54 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=   6829671.72 kB/sec
+	  node2                 1 worker(s) 		=   1609465.67 kB/sec
+	  node3                 1 worker(s) 		=   7889424.78 kB/sec
+	Latency per op: p50 60.7us  p99 317.4us  p99.9 317.4us  max 317.7us
+	Warning: stonewall: 1 of 4 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+	Warning: node spread 4.9x (node3 7.52 GiB/s vs node2 1.53 GiB/s): the aggregate hides a slow node
+
+	[4M file, 512K records, 4 thread(s)]
+	Children see throughput for  4 random readers 	=  15034623.76 kB/sec
+	Parent sees throughput for  4 random readers 	=   2622507.47 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   7689563.90 kB/sec
+	Avg throughput per thread 			=   3758655.94 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=   7689563.90 kB/sec
+	  node2                 1 worker(s) 		=    900816.10 kB/sec
+	  node3                 1 worker(s) 		=   6444243.76 kB/sec
+	Latency per op: p50 58.6us  p99 544.8us  p99.9 544.8us  max 548.2us
+	Warning: stonewall: 2 of 4 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+	Warning: node spread 8.5x (node1 7.33 GiB/s vs node2 880 MiB/s): the aggregate hides a slow node
+
+	[4M file, 512K records, 4 thread(s)]
+	Children see throughput for  4 random writers 	=   2163594.18 kB/sec
+	Parent sees throughput for  4 random writers 	=    593958.06 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   1649370.29 kB/sec
+	Avg throughput per thread 			=    540898.54 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=   1649370.29 kB/sec
+	  node2                 1 worker(s) 		=    255540.87 kB/sec
+	  node3                 1 worker(s) 		=    258683.01 kB/sec
+	Latency per op: p50 96.8us  p99 1.12ms  p99.9 1.12ms  max 1.12ms
+	Warning: stonewall: 1 of 4 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+	Warning: node spread 6.5x (node1 1.57 GiB/s vs node2 250 MiB/s): the aggregate hides a slow node
+
+	[16M file, 32K records, 4 thread(s)]
+	Children see throughput for  4 initial writers 	=   3261283.47 kB/sec
+	Parent sees throughput for  4 initial writers 	=    709539.69 kB/sec
+	Min throughput per thread 			=    241901.30 kB/sec 
+	Max throughput per thread 			=   1204103.99 kB/sec
+	Avg throughput per thread 			=    815320.87 kB/sec
+	Min xfer 					=      7072.00 kB
+	  node1                 2 worker(s) 		=   1110720.95 kB/sec
+	  node2                 1 worker(s) 		=    946458.53 kB/sec
+	  node3                 1 worker(s) 		=   1204103.99 kB/sec
+	Latency per op: p50 9.3us  p99 55.6us  p99.9 3.59ms  max 4.06ms
+	Warning: stonewall: 1 of 4 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[16M file, 32K records, 4 thread(s)]
+	Children see throughput for  4 rewriters 	=   5346967.70 kB/sec
+	Parent sees throughput for  4 rewriters 	=    621038.50 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   2770031.85 kB/sec
+	Avg throughput per thread 			=   1336741.92 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=   3058267.45 kB/sec
+	  node2                 1 worker(s) 		=   2288700.25 kB/sec
+	  node3                 1 worker(s) 		=         0.00 kB/sec
+	Latency per op: p50 5.5us  p99 32.6us  p99.9 47.4us  max 65.7us
+	Warning: stonewall: 1 of 4 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[16M file, 32K records, 4 thread(s)]
+	Children see throughput for  4 readers 	=  11569419.69 kB/sec
+	Parent sees throughput for  4 readers 	=   6478894.26 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   6659561.62 kB/sec
+	Avg throughput per thread 			=   2892354.92 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=         0.00 kB/sec
+	  node2                 1 worker(s) 		=   4909858.07 kB/sec
+	  node3                 1 worker(s) 		=   6659561.62 kB/sec
+	Latency per op: p50 4.4us  p99 34.6us  p99.9 58.6us  max 58.8us
+	Warning: stonewall: 2 of 4 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[16M file, 32K records, 4 thread(s)]
+	Children see throughput for  4 re-readers 	=  14441122.36 kB/sec
+	Parent sees throughput for  4 re-readers 	=   5700313.43 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   6158639.09 kB/sec
+	Avg throughput per thread 			=   3610280.59 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=   5658744.42 kB/sec
+	  node2                 1 worker(s) 		=   2623738.85 kB/sec
+	  node3                 1 worker(s) 		=   6158639.09 kB/sec
+	Latency per op: p50 4.7us  p99 11.5us  p99.9 50.9us  max 83.7us
+	Warning: stonewall: 2 of 4 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+	Warning: node spread 2.3x (node3 5.87 GiB/s vs node2 2.5 GiB/s): the aggregate hides a slow node
+
+	[16M file, 32K records, 4 thread(s)]
+	Children see throughput for  4 random readers 	=  20398901.88 kB/sec
+	Parent sees throughput for  4 random readers 	=   5701894.54 kB/sec
+	Min throughput per thread 			=   2494146.14 kB/sec 
+	Max throughput per thread 			=   5999612.24 kB/sec
+	Avg throughput per thread 			=   5099725.47 kB/sec
+	Min xfer 					=      8448.00 kB
+	  node1                 2 worker(s) 		=  11920047.72 kB/sec
+	  node2                 1 worker(s) 		=   2494146.14 kB/sec
+	  node3                 1 worker(s) 		=   5984708.02 kB/sec
+	Latency per op: p50 4.9us  p99 15.7us  p99.9 50.9us  max 77.3us
+	Warning: node spread 4.8x (node1 11.4 GiB/s vs node2 2.38 GiB/s): the aggregate hides a slow node
+
+	[16M file, 32K records, 4 thread(s)]
+	Children see throughput for  4 random writers 	=   5176827.97 kB/sec
+	Parent sees throughput for  4 random writers 	=    647137.79 kB/sec
+	Min throughput per thread 			=    272307.40 kB/sec 
+	Max throughput per thread 			=   2002444.39 kB/sec
+	Avg throughput per thread 			=   1294206.99 kB/sec
+	Min xfer 					=      5824.00 kB
+	  node1                 2 worker(s) 		=   2902076.18 kB/sec
+	  node2                 1 worker(s) 		=    272307.40 kB/sec
+	  node3                 1 worker(s) 		=   2002444.39 kB/sec
+	Latency per op: p50 7.5us  p99 32.6us  p99.9 2.21ms  max 3.23ms
+	Warning: stonewall: 2 of 4 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+	Warning: node spread 10.7x (node1 2.77 GiB/s vs node2 266 MiB/s): the aggregate hides a slow node
+
+	[16M file, 128K records, 4 thread(s)]
+	Children see throughput for  4 initial writers 	=   2013285.09 kB/sec
+	Parent sees throughput for  4 initial writers 	=    486186.83 kB/sec
+	Min throughput per thread 			=    398899.26 kB/sec 
+	Max throughput per thread 			=    704476.99 kB/sec
+	Avg throughput per thread 			=    503321.27 kB/sec
+	Min xfer 					=      3840.00 kB
+	  node1                 2 worker(s) 		=   1103376.25 kB/sec
+	  node2                 1 worker(s) 		=    430284.45 kB/sec
+	  node3                 1 worker(s) 		=    479624.39 kB/sec
+	Latency per op: p50 46.8us  p99 536.6us  p99.9 8.16ms  max 8.17ms
+	Warning: stonewall: 2 of 4 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+	Warning: node spread 2.6x (node1 1.05 GiB/s vs node2 420 MiB/s): the aggregate hides a slow node
+
+	[16M file, 128K records, 4 thread(s)]
+	Children see throughput for  4 rewriters 	=   2642056.72 kB/sec
+	Parent sees throughput for  4 rewriters 	=    926063.76 kB/sec
+	Min throughput per thread 			=    275753.29 kB/sec 
+	Max throughput per thread 			=   1800223.36 kB/sec
+	Avg throughput per thread 			=    660514.18 kB/sec
+	Min xfer 					=      7552.00 kB
+	  node1                 2 worker(s) 		=   2086888.15 kB/sec
+	  node2                 1 worker(s) 		=    279415.28 kB/sec
+	  node3                 1 worker(s) 		=    275753.29 kB/sec
+	Latency per op: p50 19.3us  p99 218.1us  p99.9 1.68ms  max 1.69ms
+	Warning: stonewall: 1 of 4 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+	Warning: node spread 7.6x (node1 1.99 GiB/s vs node3 269 MiB/s): the aggregate hides a slow node
+
+	[16M file, 128K records, 4 thread(s)]
+	Children see throughput for  4 readers 	=  18568658.70 kB/sec
+	Parent sees throughput for  4 readers 	=   6414876.29 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   6414779.05 kB/sec
+	Avg throughput per thread 			=   4642164.68 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=  12660153.98 kB/sec
+	  node2                 1 worker(s) 		=   5908504.73 kB/sec
+	  node3                 1 worker(s) 		=         0.00 kB/sec
+	Latency per op: p50 16.1us  p99 45.3us  p99.9 74.0us  max 74.0us
+	Warning: stonewall: 2 of 4 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[16M file, 128K records, 4 thread(s)]
+	Children see throughput for  4 re-readers 	=  14104797.86 kB/sec
+	Parent sees throughput for  4 re-readers 	=   4098798.42 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   7434286.38 kB/sec
+	Avg throughput per thread 			=   3526199.46 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=         0.00 kB/sec
+	  node2                 1 worker(s) 		=   7434286.38 kB/sec
+	  node3                 1 worker(s) 		=   6670511.48 kB/sec
+	Latency per op: p50 16.3us  p99 39.2us  p99.9 47.2us  max 47.2us
+	Warning: stonewall: 3 of 4 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[16M file, 128K records, 4 thread(s)]
+	Children see throughput for  4 random readers 	=  20034594.98 kB/sec
+	Parent sees throughput for  4 random readers 	=   7151021.37 kB/sec
+	Min throughput per thread 			=   3319151.20 kB/sec 
+	Max throughput per thread 			=   7404759.31 kB/sec
+	Avg throughput per thread 			=   5008648.74 kB/sec
+	Min xfer 					=     14592.00 kB
+	  node1                 2 worker(s) 		=   6899635.72 kB/sec
+	  node2                 1 worker(s) 		=   7404759.31 kB/sec
+	  node3                 1 worker(s) 		=   5730199.94 kB/sec
+	Latency per op: p50 16.8us  p99 45.8us  p99.9 2.17ms  max 2.17ms
+
+	[16M file, 128K records, 4 thread(s)]
+	Children see throughput for  4 random writers 	=   7178714.15 kB/sec
+	Parent sees throughput for  4 random writers 	=    759600.76 kB/sec
+	Min throughput per thread 			=    281070.05 kB/sec 
+	Max throughput per thread 			=   4149918.73 kB/sec
+	Avg throughput per thread 			=   1794678.54 kB/sec
+	Min xfer 					=      1536.00 kB
+	  node1                 2 worker(s) 		=   6613561.55 kB/sec
+	  node2                 1 worker(s) 		=    284082.55 kB/sec
+	  node3                 1 worker(s) 		=    281070.05 kB/sec
+	Latency per op: p50 24.4us  p99 61.2us  p99.9 602.1us  max 602.3us
+	Warning: stonewall: 1 of 4 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+	Warning: node spread 23.5x (node1 6.31 GiB/s vs node3 274 MiB/s): the aggregate hides a slow node
+
+	[16M file, 512K records, 4 thread(s)]
+	Children see throughput for  4 initial writers 	=   5169839.62 kB/sec
+	Parent sees throughput for  4 initial writers 	=   1069039.64 kB/sec
+	Min throughput per thread 			=    283058.35 kB/sec 
+	Max throughput per thread 			=   4300221.53 kB/sec
+	Avg throughput per thread 			=   1292459.91 kB/sec
+	Min xfer 					=     15360.00 kB
+	  node1                 2 worker(s) 		=   4602186.91 kB/sec
+	  node2                 1 worker(s) 		=    284594.36 kB/sec
+	  node3                 1 worker(s) 		=    283058.35 kB/sec
+	Latency per op: p50 106.0us  p99 207.9us  p99.9 880.6us  max 883.7us
+	Warning: node spread 16.3x (node1 4.39 GiB/s vs node3 276 MiB/s): the aggregate hides a slow node
+
+	[16M file, 512K records, 4 thread(s)]
+	Children see throughput for  4 rewriters 	=   1878554.18 kB/sec
+	Parent sees throughput for  4 rewriters 	=    843154.53 kB/sec
+	Min throughput per thread 			=    250181.51 kB/sec 
+	Max throughput per thread 			=   1116999.11 kB/sec
+	Avg throughput per thread 			=    469638.55 kB/sec
+	Min xfer 					=      8192.00 kB
+	  node1                 2 worker(s) 		=   1367180.62 kB/sec
+	  node2                 1 worker(s) 		=    250206.47 kB/sec
+	  node3                 1 worker(s) 		=    261167.09 kB/sec
+	Latency per op: p50 79.4us  p99 4.49ms  p99.9 5.73ms  max 5.73ms
+	Warning: node spread 5.5x (node1 1.3 GiB/s vs node2 244 MiB/s): the aggregate hides a slow node
+
+	[16M file, 512K records, 4 thread(s)]
+	Children see throughput for  4 readers 	=  12474264.64 kB/sec
+	Parent sees throughput for  4 readers 	=   6146491.66 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   7402731.84 kB/sec
+	Avg throughput per thread 			=   3118566.16 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=   3851400.63 kB/sec
+	  node2                 1 worker(s) 		=   1220132.18 kB/sec
+	  node3                 1 worker(s) 		=   7402731.84 kB/sec
+	Latency per op: p50 63.7us  p99 1.74ms  p99.9 1.74ms  max 1.74ms
+	Warning: stonewall: 2 of 4 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+	Warning: node spread 6.1x (node3 7.06 GiB/s vs node2 1.16 GiB/s): the aggregate hides a slow node
+
+	[16M file, 512K records, 4 thread(s)]
+	Children see throughput for  4 re-readers 	=   7387094.77 kB/sec
+	Parent sees throughput for  4 re-readers 	=   2967877.22 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   7387094.77 kB/sec
+	Avg throughput per thread 			=   1846773.69 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=   7387094.77 kB/sec
+	  node2                 1 worker(s) 		=         0.00 kB/sec
+	  node3                 1 worker(s) 		=         0.00 kB/sec
+	Latency per op: p50 64.3us  p99 112.1us  p99.9 112.1us  max 112.2us
+	Warning: stonewall: 3 of 4 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+
+	[16M file, 512K records, 4 thread(s)]
+	Children see throughput for  4 random readers 	=  11938273.46 kB/sec
+	Parent sees throughput for  4 random readers 	=   6719955.01 kB/sec
+	Min throughput per thread 			=         0.00 kB/sec 
+	Max throughput per thread 			=   5677913.56 kB/sec
+	Avg throughput per thread 			=   2984568.36 kB/sec
+	Min xfer 					=         0.00 kB
+	  node1                 2 worker(s) 		=   4852614.86 kB/sec
+	  node2                 1 worker(s) 		=   1407745.04 kB/sec
+	  node3                 1 worker(s) 		=   5677913.56 kB/sec
+	Latency per op: p50 75.3us  p99 2.34ms  p99.9 2.34ms  max 2.36ms
+	Warning: stonewall: 2 of 4 workers were under half done when the first finished, so this measures the fastest node rather than the cluster. Use -x, or give slower nodes fewer workers.
+	Warning: node spread 4.0x (node3 5.41 GiB/s vs node2 1.34 GiB/s): the aggregate hides a slow node
+
+	[16M file, 512K records, 4 thread(s)]
+	Children see throughput for  4 random writers 	=   5422753.29 kB/sec
+	Parent sees throughput for  4 random writers 	=    822562.54 kB/sec
+	Min throughput per thread 			=    244906.60 kB/sec 
+	Max throughput per thread 			=   2650046.69 kB/sec
+	Avg throughput per thread 			=   1355688.32 kB/sec
+	Min xfer 					=     10752.00 kB
+	  node1                 2 worker(s) 		=   2527800.00 kB/sec
+	  node2                 1 worker(s) 		=    244906.60 kB/sec
+	  node3                 1 worker(s) 		=   2650046.69 kB/sec
+	Latency per op: p50 96.8us  p99 309.2us  p99.9 2.28ms  max 2.28ms
+	Warning: node spread 10.8x (node3 2.53 GiB/s vs node2 239 MiB/s): the aggregate hides a slow node
+
+
+achilles test complete.
+
+Findings:
+  [warning] Everything fit in the page cache.
+      The largest working set was 4 MiB and 7.27 GiB of memory was
+      available, so reads came from RAM and writes were absorbed by the page
+      cache. These numbers describe memory bandwidth and kernel overhead,
+      not vda. To measure the device, add -I (O_DIRECT), or extend the sweep
+      to at least 15.7 GiB (2x RAM) with -g.
+  [info] The virtual disk reports itself as rotational.
+      virtio-blk cannot tell the guest what backs it, so the kernel sees
+      rotational=1 and applies spinning-disk heuristics. Keep that in mind
+      when interpreting random I/O.
+  [info] Write scales to 3 threads (69% efficiency).
+      Aggregate peaks at 5.27 GiB/s with 3 threads; beyond that, extra
+      threads add contention rather than throughput.
+  [info] Rewrite scales to 4 threads (173% efficiency).
+      Aggregate peaks at 1.79 GiB/s with 4 threads; beyond that, extra
+      threads add contention rather than throughput.
+  [info] Read scales to 2 threads (100% efficiency).
+      Aggregate peaks at 15.1 GiB/s with 2 threads; beyond that, extra
+      threads add contention rather than throughput.
+  [info] Re-read scales to 2 threads (100% efficiency).
+      Aggregate peaks at 15.2 GiB/s with 2 threads; beyond that, extra
+      threads add contention rather than throughput.
+  [info] Random read scales to 3 threads (118% efficiency).
+      Aggregate peaks at 12 GiB/s with 3 threads; beyond that, extra threads
+      add contention rather than throughput.
+  [info] Random write scales to 3 threads (921% efficiency).
+      Aggregate peaks at 7.07 GiB/s with 3 threads; beyond that, extra
+      threads add contention rather than throughput.
+
+Elapsed 3s.
+Wrote /tmp/clus/cluster-demo.json, /tmp/clus/cluster-demo.html

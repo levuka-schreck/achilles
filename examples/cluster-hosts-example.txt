@@ -1,0 +1,5 @@
+# host        workdir          path to achilles
+node1  /mnt/scratch/n1  /usr/local/bin/achilles
+node1  /mnt/scratch/n1  /usr/local/bin/achilles
+node2  /mnt/scratch/n2  /usr/local/bin/achilles
+node3  /mnt/scratch/n3  /usr/local/bin/achilles
